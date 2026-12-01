@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef0ff">
+<title>Tecni Muebles · Encontrá tu mesa ideal</title>
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--card:#ffffff;--ink:#14132b;--mute:#6b6a85;--line:#dcdcf0;--a:#4f46e5;--a2:#00b5fe;--ok:#16a34a}
+[data-theme=dark]{--bg:#0c0b1a;--card:#17162b;--ink:#f1f0ff;--mute:#a3a2c2;--line:#2b2a45;--a:#8b85ff;--a2:#38c6ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:520px;margin:auto;min-height:100svh;padding:0 18px 40px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:16px 0;padding-top:max(16px,env(safe-area-inset-top))}
+.top img{width:38px;height:38px;border-radius:50%}.top b{flex:1;font-weight:800}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:18px;border:1px solid var(--line)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.step{font-size:13px;color:var(--mute);font-weight:700}
+.screen{flex:1;display:flex;flex-direction:column;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+h1{font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800;margin:22px 0 8px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:17px;line-height:1.4}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;transition:transform .15s,border-color .2s}
+.opt:active{transform:scale(.98)}.opt.on{border-color:var(--a)}
+.opt .e{width:56px;height:56px;border-radius:16px;background:var(--bg);display:grid;place-items:center;font-size:28px;flex:0 0 56px}
+.opt b{display:block;font-size:18px}.opt small{color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-align:left}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover}.tile b{display:block;padding:10px 12px 12px;font-size:16px}
+.tile.on{border-color:var(--a)}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin-top:20px;aspect-ratio:4/3.3}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .b{position:absolute;top:14px;left:14px;background:var(--ok);color:#fff;font-weight:800;font-size:13px;padding:8px 12px;border-radius:99px}
+.res h2{font-size:34px;letter-spacing:-.03em;margin-top:16px}
+.why{display:grid;gap:8px;margin:14px 0}
+.why div{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;font-weight:600;border:1px solid var(--line)}
+.why i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 28px}
+.price{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.price b{font-size:26px;letter-spacing:-.02em}.price small{display:block;color:var(--a);font-weight:700}
+.fins{display:flex;gap:10px;margin-top:12px}
+.fins button{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;font-size:13px;font-weight:700}
+.fins button span{display:block;aspect-ratio:1.6;border-radius:10px;background:center/cover;margin-bottom:6px}
+.fins .on{border-color:var(--a)}
+.foot{margin-top:auto;padding-top:20px;display:grid;gap:10px}
+.btn{height:58px;border-radius:18px;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.wa{background:#25d366;color:#fff}.btn.g{background:transparent;color:var(--mute);height:48px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.alt{margin-top:22px}.alt h3{font-size:18px;margin-bottom:10px}
+.alt .r{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.alt .r button{flex:0 0 140px;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);text-align:left}
+.alt img{width:100%;aspect-ratio:1;object-fit:cover}.alt b{display:block;padding:8px 10px;font-size:14px}
+.chat{display:grid;gap:8px;margin-top:22px}
+.bub{max-width:85%;padding:12px 14px;border-radius:18px;font-size:16px;line-height:1.35;animation:in .4s}
+.bub.me{justify-self:end;background:var(--a);color:#fff;border-bottom-right-radius:6px}
+.bub.them{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.inp{width:100%;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:0 16px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><img src="../img/logo.png" alt="Tecni Muebles"><b>Tecni Muebles</b><button class="ib" id="th" aria-label="Cambiar modo claro u oscuro">🌙</button></header>
+  <div id="prog"><div class="bar"><i id="pb" style="width:0"></i></div><span class="step" id="st"></span></div>
+  <main class="screen" id="sc"></main>
+</div>
+<script src="../shared/data.js"></script>
+<script>
+const {P,FIN,src,gs,wa,ask,CUOTAS,byId}=TM,$=s=>document.querySelector(s);
+let th;try{th=localStorage.getItem('tm_d3')}catch(e){}th=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const setT=t=>{th=t;document.documentElement.dataset.theme=t;$('#th').textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('tm_d3',t)}catch(e){}};setT(th);$('#th').onclick=()=>setT(th==='dark'?'light':'dark');
+const A={};let step=0,res,fin=0;
+const Q=[
+ {k:'what',t:'¿Qué estás<br><span>buscando?</span>',l:'Te ayudamos a elegir en 30 segundos.',o:[['mesa','🪟','Una mesa de centro','Vidrio y metal'],['sofa','🛋️','Un sofá','Con estructura de hierro'],['medida','📐','Algo a medida','Contanos tu idea']]},
+ {k:'space',t:'¿Cómo es<br><span>tu living?</span>',l:'Así te recomendamos el tamaño justo.',o:[['chico','🏙️','Departamento','Espacio chico o mediano'],['mediano','🏡','Casa','Living mediano'],['grande','🏛️','Amplio','Living grande o abierto']]},
+ {k:'style',t:'¿Qué estilo<br><span>te gusta más?</span>',l:'Tocá la foto que más te guste.',img:[['moderno','vertice1','Cálido moderno'],['lujo','prisma1','Brillo y lujo'],['industrial','urbana1','Industrial negro'],['moderno','vertice4','Minimalista']]},
+];
+function prog(){const n=Q.length+1;$('#pb').style.width=Math.min(step/n*100,100)+'%';$('#st').textContent=step<Q.length?`Paso ${step+1} de ${Q.length}`:'Tu recomendación';$('#prog').style.display=step===0&&!A.started?'none':''}
+function home(){A.started=false;$('#prog').style.display='none';$('#sc').innerHTML=`
+ <h1>Encontrá la mesa<br><span>perfecta</span> para tu casa.</h1><p class="lead">Respondé 3 preguntas y te recomendamos el modelo, la medida y el acabado. Después lo pedís por WhatsApp, en cuotas.</p>
+ <div class="hero"><img src="${src('vertice1')}" alt="Mesa Vértice en un living"><span class="b">Hecho a medida</span></div>
+ <div class="foot"><button class="btn p" id="go">Empezar →</button><button class="btn g" id="all">Ver todos los muebles</button></div>`;
+ $('#go').onclick=()=>{A.started=true;step=0;show()};$('#all').onclick=all}
+function show(){prog();const q=Q[step];if(!q)return result();
+ if(q.k==='what'&&A.what==='sofa'){}
+ $('#sc').innerHTML=`<h1>${q.t}</h1><p class="lead">${q.l}</p>${q.o?`<div class="opts">${q.o.map(o=>`<button class="opt ${A[q.k]===o[0]?'on':''}" data-v="${o[0]}"><span class="e">${o[1]}</span><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div>`:`<div class="grid2">${q.img.map(o=>`<button class="tile" data-v="${o[0]}" data-i="${o[1]}"><img src="${src(o[1])}" alt="${o[2]}"><b>${o[2]}</b></button>`).join('')}</div>`}
+ <div class="foot"><button class="btn g" id="bk">← Atrás</button></div>`;
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{b.classList.add('on');A[q.k]=b.dataset.v;
+  if(q.k==='what'&&b.dataset.v==='sofa'){res=byId('nativa');step=Q.length;return setTimeout(result,250)}
+  if(q.k==='what'&&b.dataset.v==='medida'){step=Q.length;return setTimeout(custom,250)}
+  step++;setTimeout(show,250)});
+ $('#bk').onclick=()=>{step?step--:0;step===0&&!A.what?home():show()}}
+function pick(){const c=P.filter(p=>p.cat==='Mesas');return c.find(p=>p.style===A.style)||c.find(p=>p.space===A.space)||c[0]}
+function sizeFor(p){const s=p.sizes.filter(x=>x.price);return A.space==='chico'?0:A.space==='grande'?s.length-1:Math.min(1,s.length-1)}
+function result(){step=Q.length;prog();res=res||pick();const p=res,si=sizeFor(p),sz=p.sizes[si],pr=sz.price;fin=Math.min(fin,(p.fins||[]).length-1);fin=fin<0?0:fin;
+ const opt=[p.sizes.length>1?sz.n+' cm':'',p.fins?FIN[p.fins[fin]].n:''].filter(Boolean).join(' · ');
+ $('#sc').innerHTML=`<div class="res"><div class="hero"><img src="${src(p.img[0])}" alt="${p.name}"><span class="b">✓ Ideal para vos</span></div>
+ <h2>${p.name}</h2><p class="lead">${p.story}</p>
+ <div class="why"><div><i>✓</i>${p.sizes.length>1?`Medida sugerida: ${sz.n} cm`:'Medida estándar'}</div><div><i>✓</i>Fabricada a pedido para tu espacio</div><div><i>✓</i>Entrega a domicilio y pago en cuotas</div></div>
+ ${p.fins?`<p class="step">Elegí el acabado</p><div class="fins">${p.fins.map((f,k)=>`<button class="${k===fin?'on':''}" data-f="${k}"><span style="background-image:url(${FIN[f].img})"></span>${FIN[f].n}</button>`).join('')}</div>`:''}
+ <div class="price" style="margin-top:14px"><div><b>${pr?gs(pr):'A consultar'}</b>${pr?`<small>o ${CUOTAS} cuotas de ${gs(pr/CUOTAS)}</small>`:''}</div></div>
+ <div class="foot"><a class="btn wa" target="_blank" rel="noopener" href="${wa(ask(p,opt)+'\n(Elegido con el asistente de la web)')}">Pedir por WhatsApp</a><button class="btn g" id="re">↺ Empezar de nuevo</button></div>
+ <div class="alt"><h3>Otras opciones</h3><div class="r">${P.filter(x=>x!==p).map(x=>`<button data-id="${x.id}"><img src="${src(x.img[0])}" alt=""><b>${x.name}</b></button>`).join('')}</div></div></div>`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fin=+b.dataset.f;result()});
+ document.querySelectorAll('.alt [data-id]').forEach(b=>b.onclick=()=>{res=byId(b.dataset.id);fin=0;result();scrollTo({top:0,behavior:'smooth'})});
+ $('#re').onclick=()=>{Object.keys(A).forEach(k=>delete A[k]);res=null;fin=0;step=0;home()}}
+function custom(){$('#pb').style.width='100%';$('#st').textContent='A medida';
+ $('#sc').innerHTML=`<h1>Contanos<br><span>tu idea</span></h1><div class="chat" id="ch"><div class="bub them">¡Hola! 👋 ¿Qué mueble te imaginás? Por ejemplo: “una mesa de 120×70 en negro”.</div></div>
+ <input class="inp" id="idea" placeholder="Escribí tu idea…" aria-label="Tu idea">
+ <div class="foot"><a class="btn wa" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn g" id="re">← Volver</button></div>`;
+ const u=()=>{$('#send').href=wa('Hola Tecni Muebles, quiero un mueble a medida: '+($('#idea').value||'(te cuento por acá)'))};u();$('#idea').oninput=u;
+ $('#re').onclick=()=>{Object.keys(A).forEach(k=>delete A[k]);step=0;home()}}
+function all(){A.started=true;$('#prog').style.display='none';$('#sc').innerHTML=`<h1>Todos los<br><span>muebles</span></h1><div class="grid2">${P.map(p=>`<button class="tile" data-id="${p.id}"><img src="${src(p.img[0])}" alt="${p.name}"><b>${p.name}<br><small style="color:var(--mute);font-weight:500">${TM.priceTxt(p)}</small></b></button>`).join('')}</div><div class="foot"><button class="btn g" id="re">← Volver</button></div>`;
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{res=byId(b.dataset.id);fin=0;result();scrollTo({top:0})});$('#re').onclick=home}
+home();
+</script>
+</body>
+</html>

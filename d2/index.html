@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Tecni Muebles · Mirá y pedí</title>
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ov:rgba(0,0,0,.55);--ink:#fff;--sheet:#111;--line:rgba(255,255,255,.14);--mute:#bbb}
+[data-theme=light]{--sheet:#fff;--line:#e5e5e5;--mute:#666}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.feed{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;max-width:520px;margin:auto}
+.feed::-webkit-scrollbar{display:none}
+.slide{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#111}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease-out}
+.slide.vis>img{transform:scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 50%,rgba(0,0,0,.85));pointer-events:none}
+.bar{position:fixed;z-index:20;top:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+.tabs{display:flex;gap:18px;font-weight:800;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tabs button{opacity:.6;padding:6px 0;border-bottom:2px solid transparent}.tabs .on{opacity:1;border-color:#fff}
+.logo{width:36px;height:36px;border-radius:50%}
+.prog{position:absolute;z-index:3;top:max(64px,calc(env(safe-area-inset-top) + 54px));left:12px;right:12px;display:flex;gap:4px}
+.prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.prog i.on{background:#fff}
+.tap{position:absolute;z-index:2;top:15%;bottom:35%;width:35%}.tap.l{left:0}.tap.r{right:0}
+.side{position:absolute;z-index:4;right:10px;bottom:150px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.side button,.side a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.side .wa{width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.side .lk.on svg{fill:#ff2d55;stroke:#ff2d55}
+.info{position:absolute;z-index:4;left:16px;right:84px;bottom:calc(36px + env(safe-area-inset-bottom))}
+.info .u{display:flex;align-items:center;gap:8px;font-weight:800}.info .u img{width:32px;height:32px;border-radius:50%;border:2px solid #fff}
+.info h2{font-size:30px;line-height:1.05;margin:10px 0 6px;letter-spacing:-.02em}
+.info p{font-size:15px;opacity:.9;line-height:1.35}
+.info .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.info .tags span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.info .pr{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:#fff;color:#000;border-radius:14px;padding:10px 14px;font-weight:800}
+.info .pr small{font-weight:700;color:#555}
+.hint{position:fixed;z-index:15;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;animation:up 1.6s ease-in-out 3;pointer-events:none}
+@keyframes up{50%{transform:translate(-50%,-10px)}}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 30%,#103a55,#000 70%)}
+.end:after{display:none}
+.end img{width:110px;height:110px;border-radius:50%;margin-bottom:18px}
+.end h2{font-size:34px;line-height:1.05;letter-spacing:-.02em}.end p{opacity:.8;margin:10px 0 22px}
+.end a{display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:800;padding:16px 26px;border-radius:99px;font-size:17px}
+.end a svg{width:22px;height:22px}
+/* hoja */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:40;left:50%;bottom:0;width:min(520px,100%);transform:translate(-50%,105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:var(--sheet);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:85svh;overflow-y:auto}
+[data-theme=light] .sheet{color:#111}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .g{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:22px;letter-spacing:-.02em}.sheet .s{color:var(--mute);font-size:14px;margin-bottom:6px}
+.lab{font-size:13px;font-weight:800;margin:16px 0 8px}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch button{padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px}.ch .on{border-color:currentColor;background:rgba(127,127,127,.12)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;height:56px;border-radius:16px;background:#25d366;color:#fff;font-weight:800;font-size:17px}
+.go svg{width:22px;height:22px}
+.row2{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-weight:800;font-size:20px}.row2 small{color:#0a84c6;font-size:13px}
+@media(prefers-reduced-motion:reduce){.slide>img{transition:none;transform:none}.hint{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><img class="logo" src="../img/logo.png" alt="Tecni Muebles"><nav class="tabs"><button class="on" data-f="Todo">Para vos</button><button data-f="Mesas">Mesas</button><button data-f="Sofás">Sofás</button></nav><button id="th" aria-label="Cambiar modo de la hoja"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+<main class="feed" id="feed"></main>
+<div class="hint" id="hint">Deslizá hacia arriba ↑</div>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir opciones"></section>
+
+<script src="../shared/data.js"></script>
+<script>
+const {P,FIN,src,gs,wa,priceTxt,ask,CUOTAS}=TM,$=s=>document.querySelector(s);
+const WAI='<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>';
+let th;try{th=localStorage.getItem('tm_d2')}catch(e){}th=th||'dark';
+const setT=t=>{th=t;document.documentElement.dataset.theme=t;try{localStorage.setItem('tm_d2',t)}catch(e){}};setT(th);$('#th').onclick=()=>setT(th==='dark'?'light':'dark');
+let likes={};try{likes=JSON.parse(localStorage.getItem('tm_likes')||'{}')}catch(e){}
+let filt='Todo',img={};
+function render(){const L=P.filter(p=>filt==='Todo'||p.cat===filt);
+ $('#feed').innerHTML=L.map(p=>{const k=img[p.id]||0;return `<section class="slide" data-id="${p.id}"><img src="${src(p.img[k])}" alt="${p.name}">
+  ${p.img.length>1?`<div class="prog">${p.img.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div><button class="tap l" data-d="-1" aria-label="Foto anterior"></button><button class="tap r" data-d="1" aria-label="Foto siguiente"></button>`:''}
+  <div class="side">
+   <button class="lk ${likes[p.id]?'on':''}" data-like="${p.id}" aria-label="Me gusta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-8.6C1 9 3 5 6.6 5c2 0 3.4 1.1 5.4 3 2-1.9 3.4-3 5.4-3C21 5 23 9 21.3 12.4 19 16.6 12 21 12 21z"/></svg>${likes[p.id]?'Te gusta':'Me gusta'}</button>
+   <button data-opt="${p.id}" aria-label="Elegir medida"><svg viewBox="0 0 24 24"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Medidas</button>
+   <button data-share="${p.id}" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>Compartir</button>
+   <a class="wa" target="_blank" rel="noopener" href="${wa(ask(p,''))}" aria-label="Pedir por WhatsApp">${WAI}</a>
+  </div>
+  <div class="info"><div class="u"><img src="../img/logo.png" alt="">tecnimuebles</div><h2>${p.name}</h2><p>${p.story}</p>
+   <div class="tags"><span>#${p.cat.toLowerCase()}</span><span>#amedida</span><span>#encuotas</span></div>
+   <button class="pr" data-opt="${p.id}">${priceTxt(p)} <small>· elegir →</small></button></div></section>`}).join('')+
+ `<section class="slide end"><img src="../img/logo.png" alt=""><h2>¿Querés otra medida o diseño?</h2><p>Lo fabricamos a pedido. Mandanos una foto de tu espacio.</p><a target="_blank" rel="noopener" href="${wa('Hola Tecni Muebles, quiero un mueble a medida.')}">${WAI}Escribir por WhatsApp</a></section>`;
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{threshold:.6});
+ document.querySelectorAll('.slide').forEach(s=>io.observe(s));
+ document.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const id=b.closest('.slide').dataset.id,p=TM.byId(id);img[id]=((img[id]||0)+ +b.dataset.d+p.img.length)%p.img.length;const s=b.closest('.slide');s.querySelector('img').src=src(p.img[img[id]]);s.querySelectorAll('.prog i').forEach((x,i)=>x.classList.toggle('on',i===img[id]))});
+ document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const id=b.dataset.like;likes[id]=!likes[id];try{localStorage.setItem('tm_likes',JSON.stringify(likes))}catch(e){};b.classList.toggle('on',likes[id]);b.lastChild.textContent=likes[id]?'Te gusta':'Me gusta'});
+ document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>openS(TM.byId(b.dataset.opt)));
+ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const p=TM.byId(b.dataset.share),d={title:p.name,text:p.name+' — Tecni Muebles',url:location.href};try{navigator.share?await navigator.share(d):await navigator.clipboard.writeText(location.href);}catch(e){}});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render();$('#feed').scrollTo({top:0})});
+$('#feed').addEventListener('scroll',()=>$('#hint').remove(),{once:true,passive:true});
+let cp,s;
+function openS(p){cp=p;s={s:Math.max(0,p.sizes.findIndex(x=>x.price)),f:0,c:0};drawS();$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
+function closeS(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on')}
+$('#scrim').onclick=closeS;
+function drawS(){const p=cp,sz=p.sizes[s.s],pr=sz.price,opt=[p.sizes.length>1?sz.n:'',p.fins?FIN[p.fins[s.f]].n:'',p.colors?p.colors[s.c].n:''].filter(Boolean).join(' · ');
+ $('#sheet').innerHTML=`<div class="g"></div><h3>${p.name}</h3><p class="s">${p.sub}</p>
+ ${p.sizes.length>1?`<div class="lab">Medida</div><div class="ch" data-k="s">${p.sizes.map((x,k)=>`<button class="${k===s.s?'on':''}" data-v="${k}">${x.n}</button>`).join('')}</div>`:''}
+ ${p.fins?`<div class="lab">Acabado</div><div class="ch" data-k="f">${p.fins.map((f,k)=>`<button class="${k===s.f?'on':''}" data-v="${k}">${FIN[f].n}</button>`).join('')}</div>`:''}
+ ${p.colors?`<div class="lab">Color</div><div class="ch" data-k="c">${p.colors.map((c,k)=>`<button class="${k===s.c?'on':''}" data-v="${k}">${c.n}</button>`).join('')}</div>`:''}
+ <div class="row2"><span>${pr?gs(pr):'Precio a consultar'}</span>${pr?`<small>o ${CUOTAS} × ${gs(pr/CUOTAS)}</small>`:''}</div>
+ <a class="go" target="_blank" rel="noopener" href="${wa(ask(p,opt))}">${WAI}Pedir por WhatsApp</a>`;
+ document.querySelectorAll('#sheet .ch').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{s[g.dataset.k]=+b.dataset.v;drawS()}))}
+render();
+</script>
+</body>
+</html>

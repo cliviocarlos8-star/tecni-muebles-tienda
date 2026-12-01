@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f0eb">
+<title>TECNI MUEBLES — Índice de piezas</title>
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,700;62..125,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#f2f0eb;--k:#0d0d0d;--r:#ff3d00}
+[data-theme=dark]{--p:#0d0d0d;--k:#f2f0eb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;border-radius:0}
+html,body{background:var(--p);color:var(--k);font-family:'Archivo',sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.m{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.wrap{max-width:560px;margin:auto;border-left:2px solid var(--k);border-right:2px solid var(--k);min-height:100svh;padding-bottom:80px}
+.top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto auto;border-bottom:2px solid var(--k);background:var(--p)}
+.top>*{padding:14px 12px;display:flex;align-items:center}.top>*+*{border-left:2px solid var(--k)}
+.top b{font-weight:900;font-stretch:125%;font-size:15px;letter-spacing:-.02em}
+.hero{border-bottom:2px solid var(--k)}
+.hero h1{font-weight:900;font-stretch:62%;font-size:31vw;line-height:.78;letter-spacing:-.04em;padding:18px 10px 6px;text-transform:uppercase}
+@media(min-width:560px){.hero h1{font-size:172px}}
+.hero h1 em{font-style:normal;color:var(--r)}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--k)}
+.hero .row>*{padding:12px}.hero .row>*+*{border-left:2px solid var(--k)}
+.mq{overflow:hidden;border-bottom:2px solid var(--k);background:var(--k);color:var(--p);padding:10px 0}
+.mq div{display:flex;gap:28px;width:max-content;animation:mq 22s linear infinite;font-weight:900;font-stretch:125%;font-size:20px;text-transform:uppercase}
+@keyframes mq{to{transform:translateX(-50%)}}
+.idx{border-bottom:2px solid var(--k)}
+.it{display:block;border-bottom:2px solid var(--k);position:relative}
+.it:last-child{border-bottom:0}
+.it .h{display:grid;grid-template-columns:54px 1fr auto;align-items:center;min-height:72px}
+.it .h>*{padding:10px 12px}.it .n{border-right:2px solid var(--k);align-self:stretch;display:flex;align-items:center;justify-content:center}
+.it h2{font-weight:900;font-stretch:80%;font-size:40px;line-height:.9;text-transform:uppercase;letter-spacing:-.02em}
+.it .ar{font-size:30px;transition:transform .3s}
+.it.open .ar{transform:rotate(45deg);color:var(--r)}
+.it .b{display:none;border-top:2px solid var(--k)}
+.it.open .b{display:block}
+.it .b img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:2px solid var(--k);filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.it.open .b img{filter:none}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--k)}
+.thumbs button{aspect-ratio:1;border-right:2px solid var(--k);overflow:hidden}.thumbs button:last-child{border-right:0}
+.thumbs img{width:100%;height:100%;object-fit:cover;border:0!important;aspect-ratio:auto!important}
+.spec{display:grid;grid-template-columns:1fr 1fr}
+.spec>div{padding:12px;border-bottom:2px solid var(--k)}.spec>div:nth-child(odd){border-right:2px solid var(--k)}
+.spec b{display:block;font-size:18px;font-weight:700;margin-top:4px}
+.story{padding:16px 12px;font-size:22px;font-weight:700;font-stretch:90%;line-height:1.1;border-bottom:2px solid var(--k)}
+.opts{padding:12px;border-bottom:2px solid var(--k)}
+.opts .g{display:flex;flex-wrap:wrap;gap:0;margin-top:8px;border:2px solid var(--k)}
+.opts .g button{flex:1;min-width:33%;padding:14px 8px;font-weight:700;border-right:2px solid var(--k)}.opts .g button:last-child{border-right:0}
+.opts .g .on{background:var(--k);color:var(--p)}
+.buy{display:grid;grid-template-columns:1fr auto}
+.buy .pr{padding:12px}.buy .pr b{display:block;font-weight:900;font-stretch:80%;font-size:34px;line-height:1}
+.buy a{background:var(--r);color:#fff;display:flex;align-items:center;padding:0 18px;font-weight:900;font-stretch:110%;text-transform:uppercase;border-left:2px solid var(--k)}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:2px solid var(--k)}
+.how>div{padding:12px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.how>div+div{border-left:2px solid var(--k)}
+.how b{font-weight:900;font-size:44px;font-stretch:62%;line-height:1;color:var(--r)}
+.big{display:block;padding:22px 12px;border-bottom:2px solid var(--k);background:var(--k);color:var(--p)}
+.big span{display:block;font-weight:900;font-stretch:62%;font-size:64px;line-height:.85;text-transform:uppercase}
+.foot{padding:12px;display:grid;gap:6px}
+.dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--k);background:var(--p);padding-bottom:env(safe-area-inset-bottom)}
+.dock>*{padding:16px;font-weight:900;font-stretch:110%;text-transform:uppercase;text-align:center}
+.dock a{background:var(--k);color:var(--p)}
+.cur{display:inline-block;width:10px;height:18px;background:var(--r);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mq div,.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>TECNI MUEBLES®</b><span class="m">PY — 2026</span><button class="m" id="th" aria-label="Cambiar modo claro u oscuro">◐ MODO</button></header>
+
+  <section class="hero">
+    <h1>Hierro<br>Vidrio<br><em>Tuyo.</em></h1>
+    <div class="row"><p class="m">Índice de piezas<br>hechas a pedido</p><p class="m">Villa Elisa ↘<br>Gran Asunción</p></div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div>Cuotas ✶ Entrega a domicilio ✶ A medida ✶ Vidrio templado ✶ Cuotas ✶ Entrega a domicilio ✶ A medida ✶ Vidrio templado ✶</div></div>
+
+  <section class="idx" id="idx"></section>
+
+  <section class="how">
+    <div><b>01</b><p class="m">Elegís pieza, medida y acabado</p></div>
+    <div><b>02</b><p class="m">Nos escribís por WhatsApp</p></div>
+    <div><b>03</b><p class="m">Fabricamos y entregamos</p></div>
+  </section>
+  <a class="big" id="big" target="_blank" rel="noopener"><p class="m">¿Otra medida? ¿Otra idea?</p><span>Hablemos<br>→ WhatsApp</span><p class="m" style="margin-top:8px">0984 030 185 <i class="cur"></i></p></a>
+  <footer class="foot m"><span>Tecni Muebles — Diseño que perdura</span><span>Aka Vera 264, Villa Elisa</span><span>Lun–Vie 07:00–18:00</span></footer>
+</div>
+<nav class="dock"><a href="#idx">Ver piezas</a><a id="dwa" target="_blank" rel="noopener" style="background:var(--r);color:#fff">WhatsApp ↗</a></nav>
+
+<script src="../shared/data.js"></script>
+<script>
+const {P,FIN,src,gs,wa,priceTxt,ask,CUOTAS}=TM,$=s=>document.querySelector(s);
+let th;try{th=localStorage.getItem('tm_d1')}catch(e){}th=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const setT=t=>{th=t;document.documentElement.dataset.theme=t;try{localStorage.setItem('tm_d1',t)}catch(e){}};setT(th);$('#th').onclick=()=>setT(th==='dark'?'light':'dark');
+const sel={};
+function item(p,i){const s=sel[p.id]||(sel[p.id]={s:0,f:0,c:0,im:0});const sz=p.sizes[s.s],pr=sz.price;
+ const opt=[p.sizes.length>1?sz.n:'',p.fins?FIN[p.fins[s.f]].n:'',p.colors?p.colors[s.c].n:''].filter(Boolean).join(' · ');
+ return `<div class="h" data-t="${p.id}" role="button" tabindex="0" aria-expanded="false"><span class="n m">${String(i+1).padStart(2,'0')}</span><div><h2>${p.short}</h2><p class="m">${p.cat} · ${priceTxt(p)}</p></div><span class="ar">+</span></div>
+ <div class="b">
+  <img src="${src(p.img[s.im])}" alt="${p.name}">
+  ${p.img.length>1?`<div class="thumbs">${p.img.slice(0,4).map((n,k)=>`<button data-im="${k}" aria-label="Foto ${k+1}"><img src="${src(n)}" alt=""></button>`).join('')}</div>`:''}
+  <p class="story">“${p.story}”</p>
+  <div class="spec"><div><span class="m">Material</span><b>${p.fins?'Vidrio + metal':'Hierro + tela'}</b></div><div><span class="m">Fabricación</span><b>A pedido</b></div><div><span class="m">Pago</span><b>Cuotas</b></div><div><span class="m">Entrega</span><b>A domicilio</b></div></div>
+  ${p.sizes.length>1?`<div class="opts"><span class="m">Medida (cm)</span><div class="g" data-k="s">${p.sizes.map((x,k)=>`<button class="${k===s.s?'on':''}" data-v="${k}">${x.n}</button>`).join('')}</div></div>`:''}
+  ${p.fins?`<div class="opts"><span class="m">Acabado</span><div class="g" data-k="f">${p.fins.map((f,k)=>`<button class="${k===s.f?'on':''}" data-v="${k}">${FIN[f].n.split(' ')[0]}</button>`).join('')}</div></div>`:''}
+  ${p.colors?`<div class="opts"><span class="m">Color</span><div class="g" data-k="c">${p.colors.map((c,k)=>`<button class="${k===s.c?'on':''}" data-v="${k}">${c.n.split(' ')[0]}</button>`).join('')}</div></div>`:''}
+  <div class="buy"><div class="pr"><span class="m">${pr?'Precio':'Precio'}</span><b>${pr?gs(pr):'CONSULTAR'}</b>${pr?`<span class="m">o ${CUOTAS} × ${gs(pr/CUOTAS)}</span>`:''}</div><a target="_blank" rel="noopener" href="${wa(ask(p,opt))}">Pedir ↗</a></div>
+ </div>`}
+let open=null;
+function render(){$('#idx').innerHTML=P.map((p,i)=>`<article class="it ${open===p.id?'open':''}" id="it-${p.id}">${item(p,i)}</article>`).join('');
+ document.querySelectorAll('.it .h').forEach(h=>{h.setAttribute('aria-expanded',open===h.dataset.t);h.onclick=()=>{open=open===h.dataset.t?null:h.dataset.t;render();open&&document.getElementById('it-'+open).scrollIntoView({behavior:'smooth',block:'start'})}});
+ document.querySelectorAll('.it .g').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[open][g.dataset.k]=+b.dataset.v;render()}));
+ document.querySelectorAll('[data-im]').forEach(b=>b.onclick=()=>{sel[open].im=+b.dataset.im;render()});}
+render();
+$('#big').href=$('#dwa').href=wa('Hola Tecni Muebles, quiero hacer una consulta.');
+</script>
+</body>
+</html>
