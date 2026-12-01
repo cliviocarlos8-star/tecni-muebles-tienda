@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="tc">
+<title>Tecni Muebles · Hierro, aluminio y vidrio</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f4f5;--card:#ffffff;--ink:#0a0a0a;--mute:#71717a;--line:#e4e4e7;--acc:#0a0a0a;--onacc:#fff;--blue:#0a84c6;--glass:rgba(255,255,255,.72);--shadow:0 10px 30px rgba(0,0,0,.08)}
+[data-theme=dark]{--bg:#000000;--bg2:#111113;--card:#121214;--ink:#fafafa;--mute:#a1a1aa;--line:#27272a;--acc:#fafafa;--onacc:#0a0a0a;--blue:#38b6ff;--glass:rgba(20,20,22,.72);--shadow:0 10px 30px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.45;overscroll-behavior-y:none;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:520px;margin:auto;min-height:100svh;padding-bottom:96px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hd img{width:38px;height:38px;border-radius:50%}
+.hd .t{flex:1;line-height:1.1}.hd .t b{display:block;font-size:16px;letter-spacing:-.01em}.hd .t small{color:var(--mute);font-size:12px}
+.icb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);position:relative}
+.bdg{position:absolute;top:-2px;right:-2px;min-width:19px;height:19px;border-radius:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.bdg:empty{display:none}
+
+/* home */
+.hello{padding:8px 16px 4px}.hello h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:800}.hello h1 span{color:var(--mute)}
+.search{margin:14px 16px 0;display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:14px;padding:0 14px;height:50px;color:var(--mute)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:none;height:100%}
+.chips{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:0 0 auto;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.chips .on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 16px 12px}
+.sh h2{font-size:20px;letter-spacing:-.02em;font-weight:800}.sh a,.sh button{font-size:14px;color:var(--mute);font-weight:600}
+/* featured peek carousel */
+.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none;scroll-padding:16px}
+.feat::-webkit-scrollbar{display:none}
+.fc{flex:0 0 84%;scroll-snap-align:start;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc .gl{position:absolute;left:10px;right:10px;bottom:10px;border-radius:20px;padding:14px 16px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.18)}
+.fc .gl div{flex:1;min-width:0}.fc .gl b{display:block;font-size:18px;letter-spacing:-.01em}.fc .gl small{color:var(--mute);font-size:13px}
+.fc .go{width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;flex:0 0 46px}
+.fc .tg{position:absolute;top:12px;left:12px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}
+/* list */
+.list{display:grid;gap:10px;padding:0 16px}
+.li{display:flex;gap:14px;align-items:center;padding:10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.li img{width:88px;height:88px;border-radius:14px;object-fit:cover;flex:0 0 88px}
+.li .d{flex:1;min-width:0}.li b{display:block;font-size:16px}.li small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .p{font-weight:800;margin-top:4px;font-size:15px}
+.li .add{width:44px;height:44px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;flex:0 0 44px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.perks div{background:var(--bg2);border-radius:18px;padding:14px 10px;text-align:center;font-size:12px;color:var(--mute)}
+.perks svg{margin:0 auto 6px;color:var(--ink)}.perks b{display:block;color:var(--ink);font-size:13px}
+.cta{margin:22px 16px 0;border-radius:24px;padding:22px;background:var(--acc);color:var(--onacc)}
+.cta h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}.cta p{opacity:.7;font-size:14px;margin:6px 0 16px}
+.cta a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;background:var(--onacc);color:var(--acc);font-weight:800}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 10px;line-height:1.7}
+.empty{padding:40px 16px;text-align:center;color:var(--mute)}
+
+/* bottom nav */
+.nav{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(488px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:24px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.nav button,.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;height:56px;justify-content:center;border-radius:18px;font-size:11px;font-weight:700;color:var(--mute);position:relative}
+.nav .on{color:var(--ink);background:var(--bg2)}
+.nav .wa{color:#16a34a}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-width:520px;margin:auto;max-height:92svh;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain;padding-bottom:110px}
+.sheet.on{transform:none}
+.grab{position:sticky;top:0;z-index:3;display:flex;justify-content:center;padding:10px 0 4px}
+.grab span{width:44px;height:5px;border-radius:3px;background:var(--line)}
+.xb{position:absolute;top:14px;right:14px;z-index:4}
+.gal{position:relative;margin:4px 12px 0;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--bg2)}
+.trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}.trk img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.55);transition:.25s}.dots i.on{width:22px;background:#fff}
+.pi{padding:18px 18px 0}
+.pi .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pi h2{font-size:28px;letter-spacing:-.03em;line-height:1.05}.pi .sub{color:var(--mute);font-size:14px;margin-top:4px}
+.pi .pr{text-align:right;flex:0 0 auto}.pi .pr b{display:block;font-size:20px;letter-spacing:-.01em}.pi .pr small{color:var(--blue);font-weight:700;font-size:13px}
+.lab{font-size:13px;font-weight:700;margin:20px 0 10px;display:flex;justify-content:space-between}.lab span{color:var(--mute);font-weight:600}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.seg .on{border:2px solid var(--ink);padding:0 15px}
+.sw{display:flex;gap:12px}
+.sw button{width:56px;height:56px;border-radius:50%;background:var(--c) center/cover;outline:1px solid var(--line);outline-offset:0;transition:.2s}
+.sw .on{outline:2px solid var(--ink);outline-offset:3px}
+.inp{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);margin-top:10px}
+.acc{margin-top:18px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:700;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}.acc summary:after{content:"+";font-size:22px;color:var(--mute)}.acc details[open] summary:after{content:"–"}
+.acc .bd{padding-bottom:16px;color:var(--mute);font-size:14px}
+.kv div{display:flex;justify-content:space-between;padding:7px 0}.kv div span:last-child{color:var(--ink);text-align:right}
+.sbar{position:fixed;z-index:60;left:0;right:0;bottom:0;max-width:520px;margin:auto;display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sbar.on{transform:none}
+.btn{height:54px;border-radius:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--bg2)}.btn.pri{flex:1;background:var(--acc);color:var(--onacc)}.btn.wa{flex:1;background:#16a34a;color:#fff}
+/* cart */
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:70px;height:70px;border-radius:14px;object-fit:cover}.ci .d{flex:1;min-width:0}.ci small{display:block;color:var(--mute);font-size:13px}
+.qt{display:flex;align-items:center;background:var(--bg2);border-radius:12px}.qt button{width:36px;height:40px;font-weight:800;font-size:18px}.qt span{min-width:16px;text-align:center;font-weight:800}
+.msg{background:var(--bg2);border-radius:16px;padding:14px;font-size:14px;white-space:pre-line;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-top:18px}
+.toast{position:fixed;z-index:80;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <img src="../img/logo.png" alt="Tecni Muebles">
+    <div class="t"><b>Tecni Muebles</b><small>Hierro · Aluminio · Vidrio</small></div>
+    <button class="icb" id="theme" aria-label="Cambiar a modo oscuro"><svg class="i" viewBox="0 0 24 24" id="thi"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="icb" id="cartBtn" aria-label="Ver pedido"><svg class="i" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="bdg" id="bdg"></span></button>
+  </header>
+
+  <section class="hello rv"><h1>Muebles a medida<br><span>que transforman tu casa.</span></h1></section>
+  <label class="search rv"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar mesas, sofás…" aria-label="Buscar productos"></label>
+  <div class="chips" id="chips"></div>
+
+  <div class="sh"><h2>Destacados</h2><span style="color:var(--mute);font-size:13px">Deslizá →</span></div>
+  <div class="feat" id="feat"></div>
+
+  <div class="sh"><h2>Todo el catálogo</h2><span id="cnt" style="color:var(--mute);font-size:13px"></span></div>
+  <div class="list" id="list"></div>
+
+  <div class="sh"><h2>Por qué Tecni</h2></div>
+  <div class="perks rv">
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Cuotas</b>varias formas</div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><b>Entrega</b>a domicilio</div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><b>A medida</b>para tu espacio</div>
+  </div>
+
+  <div class="cta rv"><h3>¿No sabés qué medida necesitás?</h3><p>Mandanos una foto de tu living y te recomendamos.</p><a id="ctaWa" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Escribir por WhatsApp</a></div>
+  <p class="foot">Tecni Muebles · Diseño que perdura<br>Aka Vera 264, Villa Elisa · Lun a Vie 7:00–18:00<br>WhatsApp 0984 030 185</p>
+</div>
+
+<nav class="nav" aria-label="Navegación">
+  <button class="on" id="nHome"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inicio</button>
+  <button id="nCat"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Catálogo</button>
+  <button id="nCart"><svg class="i" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Pedido<span class="bdg" id="bdg2" style="top:6px;right:22%"></span></button>
+  <a class="wa" id="nWa" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-label="Producto"><div class="grab"><span></span></div><button class="icb xb" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="pBody"></div></section>
+<section class="sheet" id="cSheet" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="grab"><span></span></div><button class="icb xb" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="cBody" style="padding:8px 18px 0"></div></section>
+<div class="sbar" id="sbar"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DATOS (editá precios acá; null = "Consultar") ===== */
+const WA='595984030185', CUOTAS=12;
+const FIN={satinado:{n:'Acero satinado',c:'url(../img/fin_satinado.jpg)'},cromado:{n:'Cromado espejo',c:'url(../img/fin_cromado.jpg)'},negro:{n:'Negro mate',c:'url(../img/fin_negro.jpg)'}};
+const P=[
+ {id:'vertice',cat:'Mesas',name:'Mesa Vértice',sub:'Vidrio templado · base de acero en cruz',tag:'Nueva',img:['vertice1','vertice3','vertice2','vertice4','vertice5'],sizes:[{n:'80×80',price:1890000},{n:'100×100',price:2290000},{n:'A medida'}],fins:['satinado','cromado','negro']},
+ {id:'prisma',cat:'Mesas',name:'Mesa Prisma',sub:'Vidrio templado · base cromada en estrella',tag:'Más elegida',img:['prisma1','prisma2','prisma3'],sizes:[{n:'90×90',price:2190000},{n:'110×110',price:2690000},{n:'A medida'}],fins:['cromado','satinado']},
+ {id:'urbana',cat:'Mesas',name:'Mesa Urbana',sub:'Vidrio templado · hierro negro mate',img:['urbana1'],sizes:[{n:'120×60',price:1590000},{n:'A medida'}],fins:['negro','satinado']},
+ {id:'nativa',cat:'Sofás',name:'Sofá Nativa',sub:'Estructura de hierro · tapizado texturado',tag:'Sofá',img:['nativa1','nativa2'],sizes:[{n:'Estándar',price:2490000}],colors:[{n:'Verde bosque',c:'#4f6e5c'},{n:'Borgoña',c:'#7a1f2b'},{n:'Negro',c:'#1b1b1b'}]}
+];
+/* ========================================================= */
+const $=s=>document.querySelector(s),src=n=>'../img/'+n+'.jpg',byId=id=>P.find(p=>p.id===id);
+const gs=n=>'₲ '+Math.round(n).toLocaleString('es-PY').replace(/,/g,'.');
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const minP=p=>{const v=p.sizes.map(s=>s.price).filter(Boolean);return v.length?Math.min(...v):null};
+const priceTxt=p=>{const m=minP(p);return m?(p.sizes.filter(s=>s.price).length>1?'Desde ':'')+gs(m):'Consultar'};
+const IC={plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',arr:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',wa:'<svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>'};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),1700)}
+
+/* tema claro / negro */
+let theme;try{theme=localStorage.getItem('tm_theme')}catch(e){}
+if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function setTheme(t){theme=t;document.documentElement.dataset.theme=t;$('#tc').content=t==='dark'?'#000000':'#ffffff';
+ $('#thi').innerHTML=t==='dark'?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+ $('#theme').setAttribute('aria-label',t==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');try{localStorage.setItem('tm_theme',t)}catch(e){}}
+setTheme(theme);$('#theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
+
+/* carrito */
+let cart=[],pay='En cuotas',zone='';try{cart=JSON.parse(localStorage.getItem('tm_cart2')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('tm_cart2',JSON.stringify(cart))}catch(e){}const n=cart.reduce((a,i)=>a+i.q,0)||'';$('#bdg').textContent=n;$('#bdg2').textContent=n}
+function add(it){const f=cart.find(x=>x.id===it.id&&x.opt===it.opt);f?f.q++:cart.push({...it,q:1});save();toast('Agregado a tu pedido')}
+
+/* home */
+let cat='Todo',q='';
+function render(){
+ const cats=['Todo',...new Set(P.map(p=>p.cat))];
+ $('#chips').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}">${c}</button>`).join('');
+ $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.textContent;render()});
+ const L=P.filter(p=>(cat==='Todo'||p.cat===cat)&&(p.name+' '+p.sub).toLowerCase().includes(q));
+ $('#feat').innerHTML=P.filter(p=>p.tag).map(p=>`<div class="fc" data-id="${p.id}" role="button" tabindex="0" aria-label="Ver ${p.name}"><img src="${src(p.img[0])}" alt="${p.name}"><span class="tg">${p.tag}</span><div class="gl"><div><b>${p.name}</b><small>${priceTxt(p)} · en cuotas</small></div><span class="go">${IC.arr}</span></div></div>`).join('');
+ $('#list').innerHTML=L.length?L.map(p=>`<div class="li"><img src="${src(p.img[0])}" alt="" data-id="${p.id}"><div class="d" data-id="${p.id}"><b>${p.name}</b><small>${p.sub}</small><div class="p">${priceTxt(p)}</div></div><button class="add" data-id="${p.id}" aria-label="Elegir ${p.name}">${IC.plus}</button></div>`).join(''):'<p class="empty">No encontramos ese producto. Escribinos y lo fabricamos a medida.</p>';
+ $('#cnt').textContent=L.length+(L.length===1?' pieza':' piezas');
+ document.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>openP(byId(e.dataset.id)));
+}
+$('#q').oninput=e=>{q=e.target.value.toLowerCase().trim();render()};
+
+/* sheets */
+function openS(id){$('#scrim').classList.add('on');$(id).classList.add('on');$(id).scrollTop=0;document.body.style.overflow='hidden'}
+function closeS(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('#scrim').classList.remove('on');$('#sbar').classList.remove('on');document.body.style.overflow='';nav('home')}
+$('#scrim').onclick=closeS;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeS);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+/* deslizar hacia abajo para cerrar */
+document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d>0)sh.style.transform=`translateY(${d}px)`},{passive:true});
+ sh.addEventListener('touchend',e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;sh.style.transform='';if(d>120)closeS();y0=null})});
+
+/* producto */
+let cp,sel;
+function opt(){const a=[],s=cp.sizes[sel.s];if(cp.sizes.length>1)a.push(s.price?s.n+' cm':(sel.cm?'A medida: '+sel.cm:'A medida'));if(cp.fins)a.push(FIN[cp.fins[sel.f]].n);if(cp.colors)a.push(cp.colors[sel.c].n);return a.join(' · ')}
+function openP(p){cp=p;sel={s:Math.min(1,p.sizes.length-1),f:0,c:0,cm:''};if(!p.sizes[sel.s].price&&p.sizes[0].price)sel.s=0;drawP();openS('#pSheet');nav('cat')}
+function drawP(){const p=cp,s=p.sizes[sel.s],pr=s.price;
+ $('#pBody').innerHTML=`
+ <div class="gal"><div class="trk" id="trk">${p.img.map(n=>`<img src="${src(n)}" alt="${p.name}">`).join('')}</div>${p.img.length>1?`<div class="dots" id="dots">${p.img.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}</div>
+ <div class="pi">
+  <div class="row"><div><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="pr"><b>${pr?gs(pr):'Consultar'}</b>${pr&&CUOTAS?`<small>${CUOTAS} × ${gs(pr/CUOTAS)}</small>`:'<small>en cuotas</small>'}</div></div>
+  ${p.sizes.length>1?`<div class="lab">Medida <span>${s.n}</span></div><div class="seg" id="os">${p.sizes.map((x,k)=>`<button class="${k===sel.s?'on':''}" data-k="${k}">${x.n}</button>`).join('')}</div>${!s.price?`<input class="inp" id="cm" placeholder="Ej.: 110 × 70 cm" value="${sel.cm}" aria-label="Medida que necesitás">`:''}`:''}
+  ${p.fins?`<div class="lab">Acabado <span>${FIN[p.fins[sel.f]].n}</span></div><div class="sw" id="of">${p.fins.map((f,k)=>`<button class="${k===sel.f?'on':''}" data-k="${k}" style="--c:${FIN[f].c}" aria-label="${FIN[f].n}"></button>`).join('')}</div>`:''}
+  ${p.colors?`<div class="lab">Color <span>${p.colors[sel.c].n}</span></div><div class="sw" id="oc">${p.colors.map((c,k)=>`<button class="${k===sel.c?'on':''}" data-k="${k}" style="--c:${c.c}" aria-label="${c.n}"></button>`).join('')}</div><p style="color:var(--mute);font-size:13px;margin-top:8px">Fotos en verde bosque. Te mostramos las otras telas por WhatsApp.</p>`:''}
+  <div class="acc">
+   <details><summary>Detalles</summary><div class="bd kv">${p.fins?`<div><span>Tapa</span><span>Vidrio templado</span></div><div><span>Base</span><span>${FIN[p.fins[sel.f]].n}</span></div>`:`<div><span>Estructura</span><span>Hierro</span></div><div><span>Tapizado</span><span>Texturado</span></div>`}<div><span>Fabricación</span><span>A pedido</span></div></div></details>
+   <details><summary>Entrega y pago</summary><div class="bd">Entrega a domicilio coordinada por WhatsApp. Pagás en cuotas o al contado; te pasamos las opciones al confirmar.</div></details>
+   <details><summary>Cuidado</summary><div class="bd">Vidrio: paño de microfibra con limpiavidrios. Metal: paño seco o apenas húmedo, sin productos abrasivos.</div></details>
+  </div>
+ </div>`;
+ const b=(id,k)=>{const e=$(id);e&&e.querySelectorAll('button').forEach(x=>x.onclick=()=>{sel[k]=+x.dataset.k;const st=$('#pSheet').scrollTop;drawP();$('#pSheet').scrollTop=st})};
+ b('#os','s');b('#of','f');b('#oc','c');
+ const cm=$('#cm');cm&&(cm.oninput=e=>{sel.cm=e.target.value;bar()});
+ const t=$('#trk'),d=$('#dots');t.onscroll=()=>{const k=Math.round(t.scrollLeft/t.clientWidth);d&&d.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',i===k))};
+ bar()}
+function bar(){const s=$('#sbar');s.classList.add('on');
+ s.innerHTML=`<button class="btn sec" id="ba" aria-label="Agregar al pedido">${IC.plus}</button><a class="btn wa" target="_blank" rel="noopener" href="${wa(`Hola Tecni Muebles, quiero pedir:\n• ${cp.name}${opt()?' — '+opt():''}\nPago: en cuotas. ¿Me confirman precio y plazo?`)}">${IC.wa}Pedir por WhatsApp</a>`;
+ $('#ba').onclick=()=>add({id:cp.id,opt:opt(),price:cp.sizes[sel.s].price||null})}
+
+/* pedido */
+function msg(){return 'Hola Tecni Muebles, quiero hacer este pedido:\n'+cart.map(i=>`• ${i.q} × ${byId(i.id).name}${i.opt?' — '+i.opt:''}`).join('\n')+`\nPago: ${pay.toLowerCase()}`+(zone?`\nEntrega: ${zone}`:'')+'\n¿Me confirman precio final y plazo?'}
+function openC(){drawC();openS('#cSheet');nav('cart')}
+function drawC(){const b=$('#cBody'),s=$('#sbar');
+ if(!cart.length){s.classList.remove('on');b.innerHTML=`<h2 style="font-size:26px;letter-spacing:-.03em">Tu pedido</h2><p class="empty">Todavía no agregaste nada.<br>Elegí una pieza y tocá “+”.</p>`;return}
+ const known=cart.every(i=>i.price),tot=cart.reduce((a,i)=>a+(i.price||0)*i.q,0);
+ b.innerHTML=`<h2 style="font-size:26px;letter-spacing:-.03em">Tu pedido</h2>
+ ${cart.map((i,k)=>{const p=byId(i.id);return `<div class="ci"><img src="${src(p.img[0])}" alt=""><div class="d"><b>${p.name}</b><small>${i.opt}</small><b style="font-size:14px">${i.price?gs(i.price):'Consultar'}</b></div><div class="qt"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${i.q}</span><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join('')}
+ <div class="lab">Forma de pago</div><div class="seg" id="pay">${['Contado','En cuotas'].map(x=>`<button class="${x===pay?'on':''}">${x}</button>`).join('')}</div>
+ <div class="lab">Barrio o ciudad</div><input class="inp" id="zn" placeholder="Ej.: Villa Morra, Asunción" value="${zone}" style="margin-top:0">
+ <div class="lab">Mensaje que vas a enviar</div><div class="msg" id="msg"></div>
+ <div class="tot"><span>${known?'Total':'Total estimado'}</span><span>${known?gs(tot):(tot?gs(tot)+' + consultar':'Consultar')}</span></div>
+ ${known&&CUOTAS?`<p style="text-align:right;color:var(--blue);font-weight:700;font-size:14px">o ${CUOTAS} × ${gs(tot/CUOTAS)}</p>`:''}`;
+ b.querySelectorAll('.qt button').forEach(x=>x.onclick=()=>{const i=cart[+x.dataset.k];i.q+=+x.dataset.d;if(i.q<1)cart.splice(+x.dataset.k,1);save();drawC()});
+ b.querySelectorAll('#pay button').forEach(x=>x.onclick=()=>{pay=x.textContent;drawC()});
+ const up=()=>{$('#msg').textContent=msg();s.innerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="${wa(msg())}">${IC.wa}Enviar pedido por WhatsApp</a>`};
+ $('#zn').oninput=e=>{zone=e.target.value;up()};s.classList.add('on');up()}
+
+/* nav */
+function nav(k){['home','cat','cart'].forEach(x=>$('#n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===k))}
+$('#nHome').onclick=()=>{closeS();scrollTo({top:0,behavior:'smooth'})};
+$('#nCat').onclick=()=>{closeS();$('#list').scrollIntoView({behavior:'smooth',block:'start'});nav('cat')};
+$('#nCart').onclick=openC;$('#cartBtn').onclick=openC;
+$('#nWa').href=$('#ctaWa').href=wa('Hola Tecni Muebles, quiero hacer una consulta.');
+$('#ctaWa').href=wa('Hola Tecni Muebles, quiero que me recomienden una medida. Les mando una foto de mi living.');
+
+/* aparición suave */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+render();save();
+</script>
+</body>
+</html>
