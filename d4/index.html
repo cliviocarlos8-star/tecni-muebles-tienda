@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="tc">
+<title>Tecni Muebles · Mesas de vidrio y hierro a medida en cuotas</title>
+<meta name="description" content="Mesas de vidrio templado y hierro hechas a medida en Villa Elisa. Pagá en cuotas y recibila en tu casa. Pedí por WhatsApp.">
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f5f7fa;--card:#ffffff;--ink:#1c2430;--mute:#5b6675;--line:#e3e8ef;--brand:#064061;--brand2:#0a7fc0;--ok:#1f9d55;--wa:#25d366;--star:#f5a524;--sh:0 6px 20px rgba(16,30,54,.08)}
+[data-theme=dark]{--bg:#0f141a;--soft:#161d25;--card:#1a222c;--ink:#eef2f6;--mute:#a7b2bf;--line:#2a3440;--brand:#5cc3ff;--brand2:#5cc3ff;--sh:0 6px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.w{max-width:640px;margin:auto}
+/* barra de confianza */
+.tb{background:var(--brand);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:8px 12px}
+[data-theme=dark] .tb{background:#0b2c42}
+/* encabezado */
+.hd{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hd img{width:46px;height:46px;border-radius:50%}
+.hd .n{flex:1;line-height:1.2}.hd .n b{display:block;font-size:18px}.hd .n small{color:var(--mute);font-size:13px}
+.tg{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+/* portada */
+.hero{padding:18px 16px 0}
+.hero h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--brand2)}
+.hero p{color:var(--mute);margin:10px 0 16px;font-size:17px}
+.hero .ph{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:var(--sh)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph span{position:absolute;left:12px;bottom:12px;background:#fff;color:#1c2430;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:800;box-shadow:var(--sh)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;font-weight:800;font-size:18px;padding:0 18px;width:100%;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.wa{background:var(--wa);color:#fff}.btn.ol{border:2px solid var(--brand2);color:var(--brand2)}
+.ctas{display:grid;gap:10px;margin-top:16px}
+/* garantías */
+.gar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px 16px 0}
+.gar div{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px;font-size:15px;line-height:1.3}
+.gar svg{color:var(--brand2);margin-top:2px}.gar b{display:block;font-size:16px}
+/* secciones */
+.sec{padding:34px 16px 0}
+.sec h2{font-size:25px;line-height:1.2;font-weight:800}
+.sec .sub{color:var(--mute);margin-top:4px}
+/* productos */
+.prods{display:grid;gap:16px;margin-top:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.pc .im{position:relative;aspect-ratio:4/3;background:var(--soft)}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .im .bd{position:absolute;top:12px;left:12px;background:var(--brand);color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:800}
+[data-theme=dark] .pc .im .bd{background:#0b2c42}
+.pc .bx{padding:16px}
+.pc h3{font-size:22px;line-height:1.2}
+.pc .ds{color:var(--mute);font-size:16px;margin-top:2px}
+.pc .pr{margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pc .pr b{font-size:26px;font-weight:800}
+.pc .pr span{color:var(--ok);font-weight:800;font-size:16px}
+.pc ul{list-style:none;margin:12px 0 14px;display:grid;gap:6px;font-size:16px}
+.pc li{display:flex;gap:8px;align-items:center}.pc li svg{color:var(--ok);width:20px;height:20px}
+.pc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc .row .btn{font-size:16px;min-height:52px}
+/* pasos */
+.steps{display:grid;gap:12px;margin-top:16px}
+.steps div{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:16px}
+.steps b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--brand2);color:#fff;display:grid;place-items:center;font-size:18px}
+[data-theme=dark] .steps b{color:#0f141a}
+.steps strong{display:block;font-size:18px}.steps p{color:var(--mute);font-size:16px}
+/* opiniones */
+.rev{background:var(--soft);border-radius:16px;padding:18px;margin-top:16px;border:2px dashed var(--line);color:var(--mute);font-size:15px}
+.rev .st{color:var(--star);font-size:20px;letter-spacing:2px}
+/* visita */
+.visit{margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.visit .in{padding:16px;display:grid;gap:10px}
+.visit .in div{display:flex;gap:10px;align-items:flex-start}
+.visit .in svg{color:var(--brand2);margin-top:3px}
+/* preguntas */
+.faq{margin-top:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;font-weight:800;font-size:18px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;color:var(--brand2);font-weight:600}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mute);padding-bottom:16px}
+.end{margin:34px 16px 0;background:var(--brand);color:#fff;border-radius:20px;padding:24px 18px;text-align:center}
+[data-theme=dark] .end{background:#0b2c42}
+.end h2{font-size:25px;line-height:1.2}.end p{opacity:.85;margin:8px 0 18px}
+.ft{text-align:center;color:var(--mute);font-size:15px;padding:26px 16px 110px;line-height:1.8}
+/* ficha (modal) */
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.md.on{display:flex}
+.md .bx{background:var(--bg);width:100%;max-width:640px;max-height:94svh;overflow-y:auto;border-radius:22px 22px 0 0;padding-bottom:20px;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.md .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.md .top b{font-size:18px}
+.md .x{height:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:800;font-size:15px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:12px 16px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 88%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.md .c{padding:4px 16px}
+.lab{font-weight:800;font-size:17px;margin:18px 0 8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:50px;padding:0 16px;border-radius:12px;border:2px solid var(--line);font-weight:700;font-size:16px;background:var(--card)}
+.op .on{border-color:var(--brand2);background:var(--soft)}
+.op button img{width:34px;height:34px;border-radius:8px;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px}
+.op button.f{display:flex;align-items:center;padding:0 12px 0 8px}
+.inp{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 14px;margin-top:10px}
+.sum{margin-top:18px;background:var(--soft);border-radius:14px;padding:14px}
+.sum .p{font-size:26px;font-weight:800}.sum .q{color:var(--ok);font-weight:800}
+.sum small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.fab{position:fixed;z-index:40;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;font-weight:800;font-size:17px;padding:14px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="tb">Pagá en cuotas · Entrega a domicilio en Gran Asunción</div>
+<header class="hd"><div class="w">
+  <img src="../img/logo.png" alt="Tecni Muebles">
+  <div class="n"><b>Tecni Muebles</b><small>Hierro, aluminio y vidrio · Villa Elisa</small></div>
+  <button class="tg" id="th" aria-label="Cambiar modo claro u oscuro"></button>
+</div></header>
+
+<main class="w">
+  <section class="hero">
+    <h1>Mesas de vidrio y hierro <span>hechas a la medida de tu casa</span></h1>
+    <p>Fabricamos cada pieza a pedido en nuestro taller de Villa Elisa. Elegís el modelo, la medida y el acabado; nosotros te asesoramos por WhatsApp.</p>
+    <div class="ph"><img src="../img/vertice1.jpg" alt="Mesa Vértice de vidrio y acero en un living"><span>Mesa Vértice</span></div>
+    <div class="ctas">
+      <a class="btn wa" id="hwa" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Consultar por WhatsApp</a>
+      <a class="btn ol" href="#modelos">Ver modelos y precios</a>
+    </div>
+  </section>
+
+  <section class="gar">
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span><b>Cuotas</b>Varias formas de pago</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span><b>Entrega</b>Te la llevamos a casa</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span><b>A medida</b>Para tu espacio</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Taller propio</b>Fabricación cuidada</span></div>
+  </section>
+
+  <section class="sec" id="modelos">
+    <h2>Nuestros modelos</h2>
+    <p class="sub">Precios orientativos. Te confirmamos el final según medida y acabado.</p>
+    <div class="prods" id="prods"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Cómo comprar</h2>
+    <div class="steps">
+      <div><b>1</b><span><strong>Elegí el modelo</strong><p>Mirá las fotos y elegí medida y acabado.</p></span></div>
+      <div><b>2</b><span><strong>Escribinos por WhatsApp</strong><p>Te pasamos el precio final y las cuotas. Si tenés dudas con la medida, mandanos una foto de tu living.</p></span></div>
+      <div><b>3</b><span><strong>La fabricamos y te la llevamos</strong><p>Coordinamos el día de entrega y la revisás al recibirla.</p></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="rev"><div class="st">★★★★★</div>Espacio reservado para opiniones reales de clientes (con su permiso). Pasá capturas de WhatsApp y las sumamos acá.</div>
+  </section>
+
+  <section class="sec">
+    <h2>Visitá nuestro taller</h2>
+    <div class="visit"><div class="in">
+      <div><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Aka Vera 264, Villa Elisa</b><br><a id="map" target="_blank" rel="noopener" style="color:var(--brand2);font-weight:700">Abrir en Google Maps →</a></span></div>
+      <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lunes a viernes de 7:00 a 18:00</span></div>
+      <div><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>0984 030 185</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí. Tenemos varias formas de pago en cuotas; te pasamos las opciones por WhatsApp al confirmar tu pedido.</p></details>
+      <details><summary>¿Hacen otras medidas?</summary><p>Sí, fabricamos a pedido. Decinos el espacio que tenés o mandanos una foto y te recomendamos la medida ideal.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Depende del modelo y la medida. Te confirmamos la fecha exacta al hacer el pedido.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Sí, coordinamos la entrega a domicilio. Pasanos tu ubicación y te decimos el costo.</p></details>
+      <details><summary>¿El vidrio es seguro?</summary><p>Usamos vidrio templado, más resistente que el vidrio común.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>¿Te ayudamos a elegir?</h2>
+    <p>Escribinos y te respondemos en horario de atención.</p>
+    <a class="btn wa" id="ewa" target="_blank" rel="noopener" style="background:#fff;color:#064061">Escribir por WhatsApp</a>
+  </section>
+  <p class="ft">Tecni Muebles · Diseño que perdura<br>Aka Vera 264, Villa Elisa, Paraguay</p>
+</main>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+
+<div class="md" id="md" role="dialog" aria-modal="true"><div class="bx" id="mb"></div></div>
+
+<script src="../shared/data.js"></script>
+<script>
+const {P,FIN,src,gs,wa,priceTxt,ask,CUOTAS,byId}=TM,$=s=>document.querySelector(s);
+const CK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+let th;try{th=localStorage.getItem('tm_d4')}catch(e){}th=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function setT(t){th=t;document.documentElement.dataset.theme=t;$('#tc').content=t==='dark'?'#0f141a':'#ffffff';$('#th').innerHTML=t==='dark'?'☀ Claro':'☾ Oscuro';try{localStorage.setItem('tm_d4',t)}catch(e){}}
+setT(th);$('#th').onclick=()=>setT(th==='dark'?'light':'dark');
+const general=wa('Hola Tecni Muebles, quiero hacer una consulta.');
+$('#hwa').href=$('#fab').href=$('#ewa').href=general;
+$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Aka Vera 264, Villa Elisa, Paraguay');
+const BADGE={vertice:'Más pedida',prisma:'Línea premium',urbana:'Ideal para deptos',nativa:'Sofá'};
+$('#prods').innerHTML=P.map(p=>{const m=TM.minP(p);return `<article class="pc">
+ <div class="im"><img loading="lazy" src="${src(p.img[0])}" alt="${p.name}"><span class="bd">${BADGE[p.id]||''}</span></div>
+ <div class="bx"><h3>${p.name}</h3><p class="ds">${p.sub}</p>
+ <div class="pr"><b>${priceTxt(p)}</b>${m?`<span>o ${CUOTAS} cuotas de ${gs(m/CUOTAS)}</span>`:''}</div>
+ <ul>${(p.fins?['Vidrio templado',p.sizes.length>1?'Varias medidas o a medida':'Medida estándar',p.fins.length+' acabados para elegir']:['Estructura de hierro',p.colors.length+' colores de tapizado','Pago en cuotas']).map(x=>`<li>${CK}${x}</li>`).join('')}</ul>
+ <div class="row"><button class="btn ol" data-id="${p.id}">Ver detalles</button><a class="btn wa" target="_blank" rel="noopener" href="${wa(ask(p,''))}">Consultar</a></div></div></article>`}).join('');
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>open(byId(b.dataset.id)));
+let cp,s;
+function open(p){cp=p;s={s:Math.max(0,p.sizes.findIndex(x=>x.price)),f:0,c:0,cm:''};draw();$('#md').classList.add('on');document.body.style.overflow='hidden'}
+function close(){$('#md').classList.remove('on');document.body.style.overflow=''}
+$('#md').onclick=e=>{if(e.target.id==='md')close()};addEventListener('keydown',e=>e.key==='Escape'&&close());
+function draw(){const p=cp,sz=p.sizes[s.s],pr=sz.price;
+ const opt=[p.sizes.length>1?(sz.price?sz.n+' cm':'A medida'+(s.cm?': '+s.cm:'')):'',p.fins?FIN[p.fins[s.f]].n:'',p.colors?p.colors[s.c].n:''].filter(Boolean).join(' · ');
+ $('#mb').innerHTML=`<div class="top"><b>${p.name}</b><button class="x" id="x">Cerrar ✕</button></div>
+ <div class="gal">${p.img.map(n=>`<img src="${src(n)}" alt="${p.name}">`).join('')}</div>
+ <div class="c"><p style="color:var(--mute)">${p.story} ${p.img.length>1?'Deslizá las fotos →':''}</p>
+ ${p.sizes.length>1?`<div class="lab">1. Elegí la medida</div><div class="op" data-k="s">${p.sizes.map((x,k)=>`<button class="${k===s.s?'on':''}" data-v="${k}">${x.n}${x.price?' cm':''}</button>`).join('')}</div>${!sz.price?`<input class="inp" id="cm" placeholder="Escribí la medida, ej.: 110 × 70 cm" value="${s.cm}">`:''}`:''}
+ ${p.fins?`<div class="lab">${p.sizes.length>1?'2':'1'}. Elegí el acabado</div><div class="op" data-k="f">${p.fins.map((f,k)=>`<button class="f ${k===s.f?'on':''}" data-v="${k}"><img src="${FIN[f].img}" alt="">${FIN[f].n}</button>`).join('')}</div>`:''}
+ ${p.colors?`<div class="lab">Elegí el color</div><div class="op" data-k="c">${p.colors.map((c,k)=>`<button class="${k===s.c?'on':''}" data-v="${k}"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c.c};vertical-align:-3px;margin-right:8px"></span>${c.n}</button>`).join('')}</div><p style="color:var(--mute);font-size:15px;margin-top:8px">Fotos en verde bosque. Te mostramos las otras telas por WhatsApp.</p>`:''}
+ <div class="sum"><div class="p">${pr?gs(pr):'Precio a consultar'}</div>${pr?`<div class="q">o ${CUOTAS} cuotas de ${gs(pr/CUOTAS)}</div>`:''}<small>Tu elección: ${opt||p.name}</small></div>
+ <div style="margin-top:14px"><a class="btn wa" id="go" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>`;
+ const g=()=>{$('#go').href=wa(ask(p,[p.sizes.length>1?(sz.price?sz.n+' cm':'A medida'+(s.cm?': '+s.cm:'')):'',p.fins?FIN[p.fins[s.f]].n:'',p.colors?p.colors[s.c].n:''].filter(Boolean).join(' · ')))};g();
+ $('#x').onclick=close;
+ document.querySelectorAll('#mb .op').forEach(o=>o.querySelectorAll('button').forEach(b=>b.onclick=()=>{s[o.dataset.k]=+b.dataset.v;const y=$('#mb').scrollTop;draw();$('#mb').scrollTop=y}));
+ const cm=$('#cm');cm&&(cm.oninput=e=>{s.cm=e.target.value;g()});}
+</script>
+</body>
+</html>
