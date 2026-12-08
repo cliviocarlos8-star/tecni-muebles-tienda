@@ -298,6 +298,43 @@ button,a,.fc,.li{will-change:auto}
 .payrow span:not(.pl){flex-direction:column;justify-content:center;height:auto;padding:9px 4px;border-radius:14px;gap:4px;font-size:11.5px}
 .payrow svg{width:18px;height:18px}
 .payrow p{grid-column:1/-1}
+
+/* portada: la foto nueva aparece sobre la anterior (sin fotos fantasma) */
+.hslides img{z-index:0;transition:opacity .7s ease,transform 7s ease-out}
+.hslides img.pv{opacity:1;transform:scale(1);z-index:1;transition:none}
+.hslides img.on{z-index:2}
+.hcap>*{transition:opacity .25s,transform .25s}
+/* modo oscuro: recuadro de seña en tono oscuro */
+[data-theme=dark] .sena{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+[data-theme=dark] .sena svg.i{color:var(--blue)}
+
+/* formas de pago tocables */
+.pays button{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;transition:border-color .2s,transform .15s,background .2s}
+.pays button:active,.payrow .pc:active{transform:scale(.97)}
+.pays button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.pays .chev{position:absolute;top:18px;right:16px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .25s}
+.pays button.on .chev{transform:rotate(225deg);border-color:var(--blue)}
+.payrow .pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;border-radius:14px;background:var(--bg2);font-size:11.5px;font-weight:600;border:1px solid transparent;transition:border-color .2s,background .2s,transform .15s}
+.payrow .pc.on{background:var(--card);border-color:var(--blue)}
+.paydet{grid-column:1/-1;margin-top:10px;background:var(--card);border:1px solid var(--blue);border-radius:20px;padding:16px}
+.payrow .paydet{margin-top:4px}
+.paydet.pop{animation:pd .28s cubic-bezier(.2,.8,.2,1)}@keyframes pd{from{opacity:0;transform:translateY(-6px)}}
+.pdh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pdh b{font-size:16px}
+.pdi{width:36px;height:36px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}
+.pdi svg,.payrow .pc svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pdo{display:grid;gap:8px}
+.opt1{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--bg2)}
+.opt1 b{display:block;font-size:14px}.opt1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}
+.ok{flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;background:var(--blue);position:relative}
+.ok:after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid var(--onacc);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pdn{color:var(--mute);font-size:13px;margin:10px 0 12px;line-height:1.45}
+.pdw{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:var(--blue);color:var(--onacc);font-weight:800;font-size:14px}
+.pdw svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.paydet.pop{animation:none}}
+.payrow .paydet span{display:revert;height:auto;padding:0;font-size:inherit;font-weight:inherit;white-space:normal}
+.payrow .paydet .pdi{display:grid;width:36px;height:36px;border-radius:12px;background:var(--bg2)}
+.payrow .paydet .ok{display:block;width:18px;height:18px;border-radius:50%;background:var(--blue);flex:0 0 18px}
+.payrow .paydet .pdw svg{stroke:currentColor}
 </style>
 </head>
 <body>
@@ -322,7 +359,7 @@ button,a,.fc,.li{will-change:auto}
   <label class="search rv"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar mesas, parrillas, escritorios…" aria-label="Buscar productos"></label>
   <div class="chips" id="chips"></div>
 
-  <div class="sh"><h2>Destacados</h2><span style="color:var(--mute);font-size:13px">Deslizá →</span></div>
+  <div class="sh"><h2>Nuestros productos</h2><span style="color:var(--mute);font-size:13px" id="fcnt">Deslizá →</span></div>
   <div class="feat" id="feat"></div>
 
   <div class="sh"><h2>Todo el catálogo</h2><span id="cnt" style="color:var(--mute);font-size:13px"></span></div>
@@ -332,7 +369,7 @@ button,a,.fc,.li{will-change:auto}
   <section class="sec rv" id="como"><div class="sh"><h2>Cómo comprar</h2></div>
    <ol class="steps"><li><span class="si"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><em>1</em></span><div><b>Elegí tu pieza</b><small>Medida, acabado y color desde el catálogo.</small></div></li><li><span class="si"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><em>2</em></span><div><b>Pedí por WhatsApp</b><small>Te pasamos precio, plazo y costo de envío.</small></div></li><li><span class="si"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><em>3</em></span><div><b>Confirmá con la seña</b><small>50% al confirmar y 50% al entregar.</small></div></li><li><span class="si"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><em>4</em></span><div><b>Recibí e instalamos</b><small>Delivery o encomienda a todo Paraguay.</small></div></li></ol></section>
   <section class="sec rv" id="pagos"><div class="sh"><h2>Formas de pago</h2></div>
-   <div class="pays"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><b>Transferencia</b><small>bancaria</small></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg><b>Efectivo</b><small>al contado</small></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Tarjeta</b><small>crédito y débito · cuotas</small></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>Billeteras</b><small>Tigo Money · Personal · Zimple</small></div></div>
+   <div class="pays" role="tablist"><button type="button" data-pay="tr" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><b>Transferencia</b><small>bancaria</small><span class="chev" aria-hidden="true"></span></button><button type="button" data-pay="ef" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg><b>Efectivo</b><small>al contado</small><span class="chev" aria-hidden="true"></span></button><button type="button" data-pay="ta" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Tarjeta</b><small>crédito y débito · cuotas</small><span class="chev" aria-hidden="true"></span></button><button type="button" data-pay="bi" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>Billeteras</b><small>Tigo Money · Personal · Zimple</small><span class="chev" aria-hidden="true"></span></button></div><div class="paydet" id="paydet" hidden></div>
    <div class="sena"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Seña del 50% y el resto al entregar</b><small>Con tarjeta en cuotas se abona el total al confirmar.</small></div></div></section>
   <section class="sec rv" id="ayuda"><div class="sh"><h2>Preguntas frecuentes</h2></div>
    <div class="faq"><h3>Pedido y pago</h3><details><summary>¿Cómo hago un pedido?</summary><p>Elegí el producto, la medida y el acabado, y tocá <b>Pedir por WhatsApp</b>. El mensaje ya lleva los datos de lo que elegiste; te respondemos con precio, plazo y detalles.</p></details><details><summary>¿Por qué no aparecen los precios?</summary><p>Cada pieza se fabrica a pedido, así que el precio depende de la medida, el acabado y el lugar de entrega. Te lo pasamos por WhatsApp, sin compromiso.</p></details><details><summary>¿Qué formas de pago aceptan?</summary><p>Transferencia bancaria, efectivo, tarjeta de crédito o débito, y billeteras: Tigo Money, Personal y Zimple.</p></details><details><summary>¿Cómo funciona la seña?</summary><p>Pagás el <b>50% al confirmar</b> el pedido y el <b>50% restante al entregar</b>. Vale para transferencia, efectivo y billeteras.</p></details><details><summary>¿Puedo pagar en cuotas?</summary><p>Sí, con tarjeta de crédito. En ese caso se abona el <b>total con la tarjeta</b> al confirmar, y las cuotas quedan con tu banco.</p></details><h3>Envío e instalación</h3><details><summary>¿Envían a todo el país?</summary><p>Sí. Entregamos por delivery o por encomienda a todo Paraguay. El costo depende del destino y te lo cotizamos junto con el pedido.</p></details><details><summary>¿Hacen la instalación?</summary><p>Sí, instalamos. Coordinamos el día y el horario por WhatsApp.</p></details><details><summary>¿Cuánto tarda mi pedido?</summary><p>Depende de la pieza y de la medida. Te confirmamos el plazo exacto antes de que pagues la seña.</p></details><h3>Productos y materiales</h3><details><summary>¿Pueden hacerlo a otra medida?</summary><p>Sí. Elegí <b>A medida</b> en la ficha, escribí las medidas, o mandanos una foto del espacio y te recomendamos.</p></details><details><summary>¿Qué terminación lleva el hierro?</summary><p>Todo el hierro lleva <b>antióxido</b> y después la pintura del color que elijas. También lo hacemos en <b>acero inoxidable</b>.</p></details><details><summary>¿Las fotos son del producto real?</summary><p>Las fotos principales son de nuestras piezas. Algunos acabados y colores son imágenes ilustrativas (lo indica la ficha); si querés, te mandamos fotos reales por WhatsApp.</p></details><details><summary>¿Puedo ver los muebles en persona?</summary><p>Sí. Estamos en Aka Vera 264, Villa Elisa, de lunes a viernes de 7:00 a 18:00. Escribinos antes para coordinar.</p></details></div></section>
@@ -401,7 +438,7 @@ function render(){
  $('#chips').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}">${c}</button>`).join('');
  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.textContent;render()});
  const L=P.filter(p=>(cat==='Todo'||p.cat===cat)&&(p.name+' '+p.sub).toLowerCase().includes(q));
- $('#feat').innerHTML=P.filter(p=>p.tag).map(p=>`<div class="fc" data-id="${p.id}" role="button" tabindex="0" aria-label="Ver ${p.name}"><img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="${p.name}"><span class="tg">${p.tag}</span><div class="gl"><div><b>${p.name}</b><small>Consultá precio · en cuotas</small></div><span class="go">${IC.arr}</span></div></div>`).join('');
+ $('#fcnt').textContent=P.length+' piezas · deslizá →';$('#feat').innerHTML=P.map(p=>`<div class="fc" data-id="${p.id}" role="button" tabindex="0" aria-label="Ver ${p.name}"><img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="${p.name}"><span class="tg">${p.tag}</span><div class="gl"><div><b>${p.name}</b><small>Consultá precio · en cuotas</small></div><span class="go">${IC.arr}</span></div></div>`).join('');
  $('#list').innerHTML=L.length?L.map(p=>`<div class="li"><img loading="lazy" decoding="async" width="88" height="88" src="${th(p.img[0])}" alt="" data-id="${p.id}"><div class="d" data-id="${p.id}"><b>${p.name}</b><small>${p.sub}</small><div class="p">Consultá precio</div></div><button class="add" data-id="${p.id}" aria-label="Elegir ${p.name}">${IC.plus}</button></div>`).join(''):'<p class="empty">No encontramos ese producto. Escribinos y lo fabricamos a medida.</p>';
  $('#cnt').textContent=L.length+(L.length===1?' pieza':' piezas');
  document.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>openP(byId(e.dataset.id)));
@@ -411,6 +448,21 @@ $('#q').oninput=e=>{q=e.target.value.toLowerCase().trim();render()};
 /* sheets */
 function openS(id){$('#toast').classList.remove('on');if(!document.querySelector('.sheet.on'))try{history.pushState({sheet:1},'')}catch(e){};$('#scrim').classList.add('on');$(id).classList.add('on');$(id).scrollTop=0;document.body.style.overflow='hidden'}
 function closeS(fromPop){if(fromPop!==true&&history.state&&history.state.sheet){history.back();return}document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('#scrim').classList.remove('on');$('#sbar').classList.remove('on');document.body.style.overflow='';nav('home')}
+
+/* formas de pago: al tocar, se abren sus opciones */
+const PAY={
+ tr:{t:'Transferencia bancaria',o:[['Transferencia o depósito','Te pasamos los datos de la cuenta por WhatsApp al confirmar.']],n:'Mandanos el comprobante por WhatsApp y confirmamos tu pedido.'},
+ ef:{t:'Efectivo',o:[['Al contado','En guaraníes, al confirmar (seña) y al entregar (saldo).']],n:'Seña del 50% al confirmar y 50% al entregar.'},
+ ta:{t:'Tarjeta',o:[['Crédito','En cuotas, según tu tarjeta. Se abona el total al confirmar.'],['Débito','Un solo pago.']],n:'Con tarjeta de crédito en cuotas, el banco te financia y vos pagás el total de una vez.'},
+ bi:{t:'Billeteras',o:[['Tigo Money',''],['Personal',''],['Zimple','']],n:'Te pasamos el número para transferir por WhatsApp. Seña del 50% y saldo al entregar.'}};
+const PIC={tr:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',ef:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',ta:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',bi:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>'};
+function payHTML(k){const m=PAY[k];return `<div class="pdh"><span class="pdi"><svg viewBox="0 0 24 24" aria-hidden="true">${PIC[k]}</svg></span><b>${m.t}</b></div><div class="pdo">${m.o.map(o=>`<div class="opt1"><span class="ok" aria-hidden="true"></span><div><b>${o[0]}</b>${o[1]?`<small>${o[1]}</small>`:''}</div></div>`).join('')}</div><p class="pdn">${m.n}</p><a class="pdw" target="_blank" rel="noopener" href="${wa('Hola Tecni Muebles, quiero pagar con '+m.t.toLowerCase()+'. ¿Me pasan los datos?')}">${IC.wa}Consultar por WhatsApp</a>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(!b)return;
+ const box=b.closest('.sec,.payrow');const det=box.querySelector('.paydet');const k=b.dataset.pay;const open=b.getAttribute('aria-expanded')==='true';
+ box.querySelectorAll('[data-pay]').forEach(x=>{x.setAttribute('aria-expanded','false');x.classList.remove('on')});
+ if(open){det.hidden=true;return}
+ b.setAttribute('aria-expanded','true');b.classList.add('on');det.innerHTML=payHTML(k);det.hidden=false;det.classList.remove('pop');void det.offsetWidth;det.classList.add('pop');
+ const r=det.getBoundingClientRect();if(r.bottom>innerHeight-100)det.scrollIntoView({behavior:'smooth',block:'center'})});
 $('#scrim').onclick=closeS;document.addEventListener('click',e=>{const m=e.target.closest('.more');if(!m)return;e.preventDefault();closeS(true);setTimeout(()=>$('#ayuda').scrollIntoView({behavior:'smooth'}),350)});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeS);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
 addEventListener('popstate',()=>{if(document.querySelector('.sheet.on'))closeS(true)});
@@ -434,7 +486,7 @@ function drawP(keep){const p=cp,s=p.sizes[sel.s],pr=s.price;const open=[...docum
  <div class="gal" id="gal">${keep?'':galHTML()}</div>
  <div class="pi">
   <div class="row"><div><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="pr"><b>Consultá precio</b><small>en cuotas</small></div></div>
-  <div class="payrow" aria-label="Formas de pago"><span class="pl">Pagás con</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Transferencia</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Tarjeta</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Billeteras</span><p>Seña del 50% y el resto al entregar · Con tarjeta, hasta en cuotas</p></div>
+  <div class="payrow" aria-label="Formas de pago"><span class="pl">Pagás con</span><button type="button" class="pc" data-pay="tr" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Transferencia</button><button type="button" class="pc" data-pay="ef" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo</button><button type="button" class="pc" data-pay="ta" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Tarjeta</button><button type="button" class="pc" data-pay="bi" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Billeteras</button><div class="paydet" hidden></div><p>Seña del 50% y el resto al entregar · Con tarjeta, hasta en cuotas</p></div>
   ${p.sizes.length>1?`<div class="lab">Medida <span>${s.n}</span></div><div class="seg" id="os">${p.sizes.map((x,k)=>`<button class="${k===sel.s?'on':''}" data-k="${k}">${x.n}</button>`).join('')}</div>${s.n==='A medida'?`<input class="inp" id="cm" placeholder="Ej.: 110 × 70 cm" value="${sel.cm}" aria-label="Medida que necesitás">`:''}`:''}
   ${p.fins?`<div class="lab">Estructura <span>${FIN[p.fins[sel.f]].n}</span></div><div class="sw" id="of">${p.fins.map((f,k)=>`<button class="${k===sel.f?'on':''}" data-k="${k}" style="--c:${FIN[f].c}" aria-label="${FIN[f].n}"></button>`).join('')}</div>${(()=>{const g=curImgs(),f=p.fins[sel.f],fa=(p.ai&&p.ai[f])||(p.combo&&p.combo[f+'|'+sel.c]);return fa?`<p class="note">Imagen ilustrativa de este acabado. Te mandamos fotos reales por WhatsApp.</p>`:(!g.real&&!g.ai&&!(p.finImg&&p.finImg[f]))?`<p class="note">Todavía no tenemos foto de este acabado en este modelo; arriba ves la muestra. Te mandamos fotos por WhatsApp.</p>`:''})()}`:''}
   ${p.colors?`<div class="lab">Color <span>${p.colors[sel.c].n}</span></div><div class="sw" id="oc">${p.colors.map((c,k)=>`<button class="${k===sel.c?'on':''}" data-k="${k}" style="--c:${c.c}" aria-label="${c.n}"></button>`).join('')}</div>${p.colors[sel.c].sim?`<p class="note">Imagen ilustrativa del color. Te mandamos fotos de la tela real por WhatsApp.</p>`:''}`:''}
@@ -495,7 +547,7 @@ render();save();
 const HS=[{id:'vertice',img:'arena_vertice',pos:'50% 100%',k:'Nueva pieza',t:'Mesas de vidrio y hierro, hechas a pedido.'},{id:'prisma',img:'arena_prisma',pos:'50% 100%',k:'Línea premium',t:'Brillo que se nota en todo el living.'},{id:'nativa',img:'arena_nativa',pos:'50% 100%',k:'Sofá Nativa',t:'Confort con estructura de hierro.'},{id:'parrilla',img:'arena_parrilla',pos:'50% 100%',k:'Nuevo · Parrilla Delta',t:'Hierro y pino para tu quincho.'}];
 let hi=0,ht;$('#hs').innerHTML=HS.map((h,k)=>`<img src="${src(h.img)}" alt="" class="${k?'':'on'}" ${k?'loading="lazy" decoding="async"':'fetchpriority="high"'} style="object-position:${h.pos}">`).join('');$('#hd').innerHTML=HS.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
 function hshow(k){hi=(k+HS.length)%HS.length;const h=HS[hi];$('#hero').classList.add('sw');
- document.querySelectorAll('#hs img').forEach((m,i)=>m.classList.toggle('on',i===hi));
+ const ims=document.querySelectorAll('#hs img');ims.forEach(m=>m.classList.remove('pv'));const old=[...ims].find(m=>m.classList.contains('on'));if(old&&old!==ims[hi]){old.classList.remove('on');old.classList.add('pv');setTimeout(()=>old.classList.remove('pv'),800)}ims[hi].classList.add('on');
  const d=document.querySelectorAll('#hd i');d.forEach(x=>{x.classList.remove('on');void x.offsetWidth});d[hi].classList.add('on');
  setTimeout(()=>{$('#hk').textContent=h.k;$('#ht').textContent=h.t;$('#hero').classList.remove('sw')},300);clearTimeout(ht);ht=setTimeout(()=>hshow(hi+1),5000)}
 ht=setTimeout(()=>hshow(1),5000);
