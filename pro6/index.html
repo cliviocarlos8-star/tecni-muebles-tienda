@@ -391,8 +391,11 @@ function drawP(keep){const p=cp,s=p.sizes[sel.s],pr=s.price;const open=[...docum
  const cm=$('#cm');cm&&(cm.oninput=e=>{sel.cm=e.target.value;bar()});
  bar()}
 function bar(){const s=$('#sbar');s.classList.add('on');
- s.innerHTML=`<button class="btn sec" id="ba" aria-label="Agregar al pedido">${IC.plus}</button><a class="btn wa" target="_blank" rel="noopener" href="${wa(`Hola Tecni Muebles, quiero pedir:\n• ${cp.name}${opt()?' — '+opt():''}\nPago: en cuotas. ¿Me confirman precio y plazo?`)}">${IC.wa}Pedir por WhatsApp</a>`;
- $('#ba').onclick=()=>add({id:cp.id,opt:opt(),price:cp.sizes[sel.s].price||null})}
+ s.innerHTML=`<button class="btn sec" id="ba" aria-label="Agregar al pedido">${IC.plus}</button><a class="btn wa" target="_blank" rel="noopener" id="bwa" href="${wa(pmsg(cp,true))}">${IC.wa}Pedir por WhatsApp</a>`;
+ $('#ba').onclick=()=>add({id:cp.id,opt:opt(),price:cp.sizes[sel.s].price||null});
+ $('#bwa').onclick=e=>{e.currentTarget.href=wa(pmsg(cp,true))}}
+/* mensaje de WhatsApp con la ficha del producto elegido */
+function pmsg(p,conSel){const L=['Hola Tecni Muebles, me interesa este producto:','',`*${p.name}*`,p.sub];if(conSel&&cp===p){const s=p.sizes[sel.s];if(p.sizes.length>1)L.push('• Medida: '+(s.price?s.n+' cm':(sel.cm?'a medida, '+sel.cm:'a medida')));if(p.fins)L.push('• Estructura: '+FIN[p.fins[sel.f]].n);if(p.colors)L.push('• Color: '+p.colors[sel.c].n)}L.push('','¿Me pasan precio, formas de pago en cuotas y plazo de entrega?');return L.join('\n')}
 
 /* pedido */
 function msg(){return 'Hola Tecni Muebles, quiero hacer este pedido:\n'+cart.map(i=>`• ${i.q} × ${byId(i.id).name}${i.opt?' — '+i.opt:''}`).join('\n')+`\nPago: ${pay.toLowerCase()}`+(zone?`\nEntrega: ${zone}`:'')+(loc?`\nMi ubicación: ${loc}`:'')+'\n¿Me confirman precio final y plazo?'}
@@ -438,7 +441,7 @@ function hshow(k){hi=(k+HS.length)%HS.length;const h=HS[hi];$('#hero').classList
 ht=setTimeout(()=>hshow(1),5000);
 let hx=0;$('#hero').addEventListener('touchstart',e=>hx=e.touches[0].clientX,{passive:true});
 $('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-hx;if(Math.abs(d)>40)hshow(hi+(d<0?1:-1))});
-$('#hgo').onclick=()=>openP(byId(HS[hi].id));$('#hwa').href=wa('Hola Tecni Muebles, quiero hacer una consulta.');
+$('#hgo').onclick=()=>openP(byId(HS[hi].id));$('#hwa').href=wa(pmsg(byId(HS[0].id)));$('#hwa').onclick=e=>{e.currentTarget.href=wa(pmsg(byId(HS[hi].id)))};
 /* ===== indicador de la barra inferior ===== */
 function pill(){const on=document.querySelector('.nav .on')||$('#nHome'),n=$('.nav');const r=on.getBoundingClientRect(),q=n.getBoundingClientRect();$('#pill').style.width=r.width+'px';$('#pill').style.transform=`translateX(${r.left-q.left-6}px)`}
 const _nav=nav;nav=function(k){_nav(k);requestAnimationFrame(pill)};addEventListener('resize',pill);requestAnimationFrame(pill);
