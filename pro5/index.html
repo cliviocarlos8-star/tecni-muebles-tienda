@@ -221,6 +221,17 @@ img{-webkit-user-drag:none;user-select:none}
 button,[role=button],.chips button,.nav a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sheet{will-change:transform}
 button,a,.fc,.li{will-change:auto}
+
+/* ===== v5.1: la portada entera entra en la primera pantalla ===== */
+.hcap{position:static;padding:14px 16px 14px;min-height:0}
+.hk{position:absolute;z-index:3;top:12px;left:12px;margin:0;background:rgba(247,241,232,.88);color:#26211C}
+.hpic{aspect-ratio:auto;height:clamp(170px,calc(100svh - 64px - 172px - 92px - 14px),400px)}
+.hslides img{object-position:50% 72%!important}
+.hcap h1{font-size:clamp(21px,5.9vw,26px);margin:0 0 4px}
+.hcap p{font-size:13.5px;line-height:1.35}
+.hb{padding-top:12px}.hbtn{height:46px}
+.hero{margin-top:4px}
+@media(max-height:600px){.hcap p{display:none}}
 </style>
 </head>
 <body>
