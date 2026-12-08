@@ -255,6 +255,7 @@ button,a,.fc,.li{will-change:auto}
 /* destacados: título centrado arriba, sobre la pared, sin tapar el producto */
 .fc .gl{top:58px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center}
 .fc .tg{left:50%;transform:translateX(-50%);white-space:nowrap}
+.list{grid-template-columns:minmax(0,1fr)}.li{min-width:0}
 </style>
 </head>
 <body>
@@ -276,7 +277,7 @@ button,a,.fc,.li{will-change:auto}
     </div>
   </section>
   <div class="strip rv"><div><b>Cuotas</b>varias formas</div><div><b>Entrega</b>a domicilio</div><div><b>A medida</b>para tu espacio</div></div>
-  <label class="search rv"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar mesas, sofás, parrillas…" aria-label="Buscar productos"></label>
+  <label class="search rv"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar mesas, parrillas, escritorios…" aria-label="Buscar productos"></label>
   <div class="chips" id="chips"></div>
 
   <div class="sh"><h2>Destacados</h2><span style="color:var(--mute);font-size:13px">Deslizá →</span></div>
@@ -311,7 +312,15 @@ const P=[
  {id:'prisma',cat:'Mesas',name:'Mesa Prisma',sub:'Vidrio templado · base en estrella',tag:'Más elegida',img:['arena_prisma'],sizes:[{n:'90×90',price:2190000},{n:'110×110',price:2690000},{n:'A medida'}],fins:['inox','negro'],finImg:{inox:['arena_prisma'],negro:['arena_prisma1_negro']},ai:{negro:1}},
  {id:'urbana',cat:'Mesas',name:'Mesa Urbana',sub:'Vidrio templado · base en Z',img:['arena_urbana'],sizes:[{n:'120×60',price:1590000},{n:'A medida'}],fins:['negro','inox'],finImg:{negro:['arena_urbana'],inox:['arena_urbana1_inox']},ai:{inox:1}},
  {id:'nativa',cat:'Sofás',name:'Sofá Nativa',sub:'Estructura de hierro · tapizado texturado',tag:'Sofá',img:['arena_nativa'],sizes:[{n:'Estándar',price:2490000}],fins:['negro','inox'],finImg:{negro:['arena_nativa']},combo:{'inox|0':['arena_nativa1_inox'],'inox|1':['arena_nativa1_inox_borgona'],'inox|2':['arena_nativa1_inox_negro']},colors:[{n:'Verde bosque',c:'#4f6e5c',img:['arena_nativa']},{n:'Borgoña',c:'#7a1f2b',img:['arena_nativa1_borgona'],sim:1},{n:'Negro',c:'#1b1b1b',img:['arena_nativa1_negro'],sim:1}]},
- {id:'parrilla',cat:'Parrillas',name:'Parrilla Delta',sub:'Hierro negro · tabla de pino · brasero con cadenas',tag:'Nuevo',img:['arena_parrilla'],sizes:[{n:'Estándar'},{n:'A medida'}],fins:['negro'],finImg:{negro:['arena_parrilla']},spec:[['Estructura','Caño de hierro negro'],['Tabla y estante','Pino natural'],['Brasero','Regulable con cadenas'],['Fabricación','A pedido']]}
+ {id:'parrilla',cat:'Parrillas',name:'Parrilla Delta',sub:'Hierro negro · tabla de pino · brasero con cadenas',tag:'Nuevo',img:['arena_parrilla'],sizes:[{n:'Estándar'},{n:'A medida'}],fins:['negro'],finImg:{negro:['arena_parrilla']},spec:[['Estructura','Caño de hierro negro'],['Tabla y estante','Pino natural'],['Brasero','Regulable con cadenas'],['Fabricación','A pedido']]},
+ {id:'roble',cat:'Mesas',name:'Mesa Roble',sub:'Tablones de madera maciza · patas de hierro en Z',img:['arena_mesa_roble'],sizes:[{n:'A medida'}],spec:[['Tapa','Tablones de madera maciza'],['Base','Hierro negro en Z'],['Fabricación','A pedido']]},
+ {id:'marmol',cat:'Parrillas',name:'Parrilla Mármol',sub:'Hierro negro · mesada símil piedra · parrilla con tapa',img:['arena_parrilla_marmol'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Hierro negro'],['Mesada y estante','Símil piedra'],['Parrilla','Con tapa'],['Fabricación','A pedido']]},
+ {id:'haz',cat:'Parrillas',name:'Parrilla Haz',sub:'Base de varillas cruzadas · madera · parrilla con tapa',img:['arena_parrilla_haz'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Varillas de hierro cruzadas'],['Mesada y base','Madera'],['Parrilla','Con tapa'],['Fabricación','A pedido']]},
+ {id:'brasero',cat:'Parrillas',name:'Parrilla Brasero',sub:'Base en V · madera quemada · brasero para espadas',img:['arena_parrilla_brasero'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Caño de hierro negro'],['Mesada y estante','Madera quemada'],['Brasero','Para espadas, con manijas'],['Fabricación','A pedido']]},
+ {id:'zeta',cat:'Parrillas',name:'Parrilla Zeta',sub:'Chapa de hierro en Z · mesada de madera quemada',img:['arena_parrilla_zeta'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Chapa de hierro negro'],['Mesada','Madera quemada'],['Parrilla','Rejilla con manijas'],['Fabricación','A pedido']]},
+ {id:'grafito',cat:'Parrillas',name:'Parrilla Grafito',sub:'Hierro grafito · mesada de madera · leñero',img:['arena_parrilla_grafito'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Hierro color grafito'],['Mesada','Madera'],['Extra','Leñero integrado'],['Fabricación','A pedido']]},
+ {id:'escritorio',cat:'Escritorios',name:'Escritorio de pared',sub:'Marco de hierro · estantes de madera',img:['arena_escritorio'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Planchuela de hierro negro'],['Estantes','Madera'],['Instalación','Amurado a la pared'],['Fabricación','A pedido']]},
+ {id:'basurero',cat:'Exterior',name:'Basurero urbano',sub:'Hierro negro · canasto de planchuelas · poste',img:['arena_basurero'],sizes:[{n:'Estándar'},{n:'A medida'}],spec:[['Estructura','Planchuela y caño de hierro'],['Fondo','Chapa perforada'],['Instalación','Poste para empotrar'],['Fabricación','A pedido']]}
 ];
 /* ========================================================= */
 const $=s=>document.querySelector(s),src=n=>n.startsWith('http')?n:'../img/w/'+n+'.webp',th=n=>n.startsWith('http')?n:'../img/t/'+n+'.webp',byId=id=>P.find(p=>p.id===id);
@@ -362,7 +371,7 @@ document.querySelectorAll('.sheet').forEach(sh=>{let y0=null;sh.addEventListener
 
 /* producto */
 let cp,sel;
-function opt(){const a=[],s=cp.sizes[sel.s];if(cp.sizes.length>1)a.push(s.price?s.n+' cm':(sel.cm?'A medida: '+sel.cm:'A medida'));if(cp.fins)a.push(FIN[cp.fins[sel.f]].n);if(cp.colors)a.push(cp.colors[sel.c].n);return a.join(' · ')}
+function opt(){const a=[],s=cp.sizes[sel.s];if(cp.sizes.length>1)a.push(s.n!=='A medida'?s.n+(s.price?' cm':''):(sel.cm?'A medida: '+sel.cm:'A medida'));if(cp.fins)a.push(FIN[cp.fins[sel.f]].n);if(cp.colors)a.push(cp.colors[sel.c].n);return a.join(' · ')}
 function openP(p){cp=p;sel={s:Math.min(1,p.sizes.length-1),f:0,c:0,cm:''};if(!p.sizes[sel.s].price&&(p.sizes[0].price||!minP(p)))sel.s=0;drawP();openS('#pSheet');nav('cat')}
 function curImgs(){const p=cp;if(p.colors){const c=p.colors[sel.c],ff=p.fins&&p.fins[sel.f],cb=p.combo&&p.combo[ff+'|'+sel.c];if(cb)return{imgs:cb,real:false,ai:true,c:FIN[ff].c,n:FIN[ff].n};if(ff&&!p.finImg[ff])return{imgs:c.img||p.img,real:false,ai:false,c:FIN[ff].c,n:FIN[ff].n};return{imgs:c.img||p.img,real:!c.sim,ai:!!c.sim,c:c.c,n:c.n}}
  if(p.fins){const f=p.fins[sel.f],m=p.finImg&&p.finImg[f];return{imgs:m||p.img,real:!!m&&!(p.ai&&p.ai[f]),ai:!!(p.ai&&p.ai[f]),c:FIN[f].c,n:FIN[f].n}}return{imgs:p.img,real:true}}
@@ -375,7 +384,7 @@ function drawP(keep){const p=cp,s=p.sizes[sel.s],pr=s.price;const open=[...docum
  <div class="gal" id="gal">${keep?'':galHTML()}</div>
  <div class="pi">
   <div class="row"><div><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="pr"><b>Consultá precio</b><small>en cuotas</small></div></div>
-  ${p.sizes.length>1?`<div class="lab">Medida <span>${s.n}</span></div><div class="seg" id="os">${p.sizes.map((x,k)=>`<button class="${k===sel.s?'on':''}" data-k="${k}">${x.n}</button>`).join('')}</div>${!s.price?`<input class="inp" id="cm" placeholder="Ej.: 110 × 70 cm" value="${sel.cm}" aria-label="Medida que necesitás">`:''}`:''}
+  ${p.sizes.length>1?`<div class="lab">Medida <span>${s.n}</span></div><div class="seg" id="os">${p.sizes.map((x,k)=>`<button class="${k===sel.s?'on':''}" data-k="${k}">${x.n}</button>`).join('')}</div>${s.n==='A medida'?`<input class="inp" id="cm" placeholder="Ej.: 110 × 70 cm" value="${sel.cm}" aria-label="Medida que necesitás">`:''}`:''}
   ${p.fins?`<div class="lab">Estructura <span>${FIN[p.fins[sel.f]].n}</span></div><div class="sw" id="of">${p.fins.map((f,k)=>`<button class="${k===sel.f?'on':''}" data-k="${k}" style="--c:${FIN[f].c}" aria-label="${FIN[f].n}"></button>`).join('')}</div>${(()=>{const g=curImgs(),f=p.fins[sel.f],fa=(p.ai&&p.ai[f])||(p.combo&&p.combo[f+'|'+sel.c]);return fa?`<p class="note">Imagen ilustrativa de este acabado. Te mandamos fotos reales por WhatsApp.</p>`:(!g.real&&!g.ai&&!(p.finImg&&p.finImg[f]))?`<p class="note">Todavía no tenemos foto de este acabado en este modelo; arriba ves la muestra. Te mandamos fotos por WhatsApp.</p>`:''})()}`:''}
   ${p.colors?`<div class="lab">Color <span>${p.colors[sel.c].n}</span></div><div class="sw" id="oc">${p.colors.map((c,k)=>`<button class="${k===sel.c?'on':''}" data-k="${k}" style="--c:${c.c}" aria-label="${c.n}"></button>`).join('')}</div>${p.colors[sel.c].sim?`<p class="note">Imagen ilustrativa del color. Te mandamos fotos de la tela real por WhatsApp.</p>`:''}`:''}
   <div class="acc">
@@ -395,7 +404,7 @@ function bar(){const s=$('#sbar');s.classList.add('on');
  $('#ba').onclick=()=>add({id:cp.id,opt:opt(),price:cp.sizes[sel.s].price||null});
  $('#bwa').onclick=e=>{e.currentTarget.href=wa(pmsg(cp,true))}}
 /* mensaje de WhatsApp con la ficha del producto elegido */
-function pmsg(p,conSel){const L=['Hola Tecni Muebles, me interesa este producto:','',`*${p.name}*`,p.sub];if(conSel&&cp===p){const s=p.sizes[sel.s];if(p.sizes.length>1)L.push('• Medida: '+(s.price?s.n+' cm':(sel.cm?'a medida, '+sel.cm:'a medida')));if(p.fins)L.push('• Estructura: '+FIN[p.fins[sel.f]].n);if(p.colors)L.push('• Color: '+p.colors[sel.c].n)}L.push('','¿Me pasan precio, formas de pago en cuotas y plazo de entrega?');return L.join('\n')}
+function pmsg(p,conSel){const L=['Hola Tecni Muebles, me interesa este producto:','',`*${p.name}*`,p.sub];if(conSel&&cp===p){const s=p.sizes[sel.s];if(p.sizes.length>1)L.push('• Medida: '+(s.n!=='A medida'?s.n+(s.price?' cm':''):(sel.cm?'a medida, '+sel.cm:'a medida')));if(p.fins)L.push('• Estructura: '+FIN[p.fins[sel.f]].n);if(p.colors)L.push('• Color: '+p.colors[sel.c].n)}L.push('','¿Me pasan precio, formas de pago en cuotas y plazo de entrega?');return L.join('\n')}
 
 /* pedido */
 function msg(){return 'Hola Tecni Muebles, quiero hacer este pedido:\n'+cart.map(i=>`• ${i.q} × ${byId(i.id).name}${i.opt?' — '+i.opt:''}`).join('\n')+`\nPago: ${pay.toLowerCase()}`+(zone?`\nEntrega: ${zone}`:'')+(loc?`\nMi ubicación: ${loc}`:'')+'\n¿Me confirman precio final y plazo?'}
