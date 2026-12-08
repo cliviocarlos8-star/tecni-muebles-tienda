@@ -1,0 +1,11 @@
+/* Tecni Muebles · colores de marca */
+:root{
+  --tm-carbon:#26211C;  /* hierro: fondo logo, textos, botones */
+  --tm-arena:#EFE6D9;   /* pared: fondo de la tienda */
+  --tm-roble:#C9A674;   /* madera: "MUEBLES", ícono */
+  --tm-oliva:#56603F;   /* hoja: WhatsApp, acentos */
+  --tm-tarjeta:#F7F1E8;
+  --tm-arena-osc:#E5D8C5;
+  --tm-linea:#DCCDB8;
+  --tm-gris:#7C6E60;
+}
